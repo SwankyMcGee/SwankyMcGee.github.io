@@ -326,94 +326,23 @@ function injectHeader(config = {}) {
   head.appendChild(toolsDiv);
 }
 
-/* ---------- Shared footer: workbench scene + shed wisdom ----------
-   Every Toolshed page closes with the same little scene, drawn only
-   from the active palette's own variables so it reads correctly on
-   all 11 themes: the shed, a hanging tool rail, a workbench with a
-   sprout, and the shed's notice board. The phrase below it stays
+/* ---------- Shared footer: panorama + shed wisdom ----------
+   Every Toolshed page closes with the same view: one generated
+   panorama per palette (toolshed-common.css paints it from --foot-img,
+   path relative to that stylesheet so it resolves the same for the
+   hub and for the timer, which loads this CSS from the live URL),
+   with inline twinkles overlaid for life. The phrase below it stays
    fixed — "Staff resources for The Learning Toolshed" — and one line
    of rotating shed wisdom changes every 20 seconds (instant swap,
    no fade, when the visitor prefers reduced motion). */
 
 const FOOTER_SCENE = [
   '<svg viewBox="0 0 1100 160" xmlns="http://www.w3.org/2000/svg" focusable="false">',
-  '<g stroke-linecap="round" stroke-linejoin="round">',
-
-  /* ground + two twinkles */
-  '<path d="M18 141h1064" stroke="var(--border)" stroke-width="3"/>',
-  '<path class="glow" style="animation-delay:-1s" d="M556 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)" opacity=".65"/>',
+  '<g fill="var(--accent)" stroke-linecap="round" stroke-linejoin="round">',
+  '<path class="glow" style="animation-delay:-1s" d="M556 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".65"/>',
   '<path class="glow" style="animation-delay:-3s" d="M678 28l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="var(--accent2)" opacity=".7"/>',
-
-  /* the shed: walls, chimney, roof, window, door */
-  '<rect x="78" y="68" width="134" height="73" rx="3" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="3"/>',
-  '<rect x="176" y="28" width="16" height="26" rx="2" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="3"/>',
-  '<path d="M64 72 145 26l81 46h-14L145 40 78 72z" fill="var(--accent)"/>',
-  '<rect x="94" y="84" width="30" height="28" rx="3" fill="var(--surface)" stroke="var(--dim)" stroke-width="3"/>',
-  '<path d="M109 84v28M94 98h30" stroke="var(--dim)" stroke-width="2.5"/>',
-  '<rect x="140" y="98" width="44" height="43" rx="4" fill="var(--surface)" stroke="var(--dim)" stroke-width="3"/>',
-  '<circle cx="174" cy="120" r="3.5" fill="var(--dim)"/>',
-
-  /* tool rail + hanging tools (each sways from its own peg) */
-  '<path d="M262 42h284" stroke="var(--dim)" stroke-width="4"/>',
-  '<circle cx="262" cy="42" r="5" fill="var(--accent)"/>',
-  '<circle cx="546" cy="42" r="5" fill="var(--accent)"/>',
-
-  '<g class="sway" style="animation-delay:-1s">',
-  '<rect x="261" y="42" width="38" height="13" rx="3" fill="var(--accent)"/>',
-  '<rect x="275" y="55" width="10" height="46" rx="5" fill="var(--dim)"/>',
-  '</g>',
-
-  '<g class="sway" style="animation-delay:-3s">',
-  '<rect x="338" y="44" width="42" height="18" rx="9" fill="var(--accent)"/>',
-  '<path d="M344 62h32l4 40-4 6-4-6-4 6-4-6-4 6-4-6-4 6-4-6-4 6-4-6z" fill="var(--surface-2)" stroke="var(--dim)" stroke-width="2.5"/>',
-  '</g>',
-
-  '<g class="sway" style="animation-delay:-2s">',
-  '<rect x="434" y="44" width="12" height="42" rx="6" fill="var(--accent)"/>',
-  '<rect x="430" y="84" width="20" height="13" rx="3" fill="var(--dim)"/>',
-  '<path d="M431 97h18l-4 20h-10z" fill="var(--accent2)"/>',
-  '</g>',
-
-  '<g class="sway" style="animation-delay:-4s">',
-  '<path d="M505 44v12" stroke="var(--dim)" stroke-width="3"/>',
-  '<circle cx="505" cy="74" r="18" fill="var(--accent)" stroke="var(--dim)" stroke-width="3"/>',
-  '<circle cx="505" cy="74" r="6" fill="var(--surface)"/>',
-  '<rect x="500" y="90" width="10" height="16" rx="2" fill="var(--dim)"/>',
-  '</g>',
-
-  /* the workbench: shelf, legs, top */
-  '<rect x="592" y="126" width="286" height="9" rx="4" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>',
-  '<rect x="592" y="118" width="14" height="23" fill="var(--dim)"/>',
-  '<rect x="864" y="118" width="14" height="23" fill="var(--dim)"/>',
-  '<rect x="570" y="104" width="330" height="14" rx="5" fill="var(--accent)"/>',
-
-  /* on the bench: sprout in a pot, blocks, mug, pencil */
-  '<g class="nod">',
-  '<path d="M624 71c0-10 0-16 0-24" stroke="var(--accent2)" stroke-width="3.5" fill="none"/>',
-  '<path d="M624 60c-11-2-17-11-15-21 10 1 17 10 15 21z" fill="var(--accent2)"/>',
-  '<path d="M624 52c10-3 15-12 12-21-9 2-15 11-12 21z" fill="var(--accent2)"/>',
-  '</g>',
-  '<rect x="601" y="71" width="46" height="11" rx="5" fill="var(--accent)"/>',
-  '<path d="M606 81h36l-5 23h-26z" fill="var(--accent)"/>',
-
-  '<rect x="690" y="82" width="24" height="22" rx="3" fill="var(--surface-2)" stroke="var(--dim)" stroke-width="2.5"/>',
-  '<rect x="718" y="82" width="24" height="22" rx="3" fill="var(--surface-2)" stroke="var(--dim)" stroke-width="2.5"/>',
-  '<rect x="704" y="58" width="24" height="24" rx="3" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2.5"/>',
-
-  '<path d="M790 74h30v20a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10z" fill="var(--surface-2)" stroke="var(--dim)" stroke-width="2.5"/>',
-  '<path d="M820 80a9 9 0 0 1 0 16" fill="none" stroke="var(--dim)" stroke-width="3"/>',
-  '<path d="M798 66c0-6 6-6 6-12M810 68c0-5 5-6 5-11" stroke="var(--dim)" stroke-width="2.5" fill="none" opacity=".7"/>',
-
-  '<g transform="rotate(-4 870 98)">',
-  '<rect x="838" y="94" width="46" height="10" rx="3" fill="var(--accent)"/>',
-  '<path d="M884 94l12 5-12 5z" fill="var(--dim)"/>',
-  '</g>',
-
-  /* the shed's notice board */
-  '<rect x="1000" y="70" width="13" height="71" fill="var(--dim)"/>',
-  '<rect x="944" y="46" width="132" height="46" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="3"/>',
-  '<path d="M960 60h100M960 70h100M960 80h64" stroke="var(--dim)" stroke-width="3" opacity=".75"/>',
-
+  '<path class="glow" style="animation-delay:-2s" d="M300 24l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="var(--accent2)" opacity=".6"/>',
+  '<path class="glow" style="animation-delay:-4s" d="M880 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".55"/>',
   '</g></svg>'
 ].join('');
 

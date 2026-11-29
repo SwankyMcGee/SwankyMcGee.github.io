@@ -52,6 +52,8 @@
   --accent: #4d84a6; --accent2: #628f5d;
   --why-bg: #e9eff3; --why-border: #d5dfe6;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
+
+  --foot-img: url("../img/footers/calm.jpg");
 }
 [data-theme="lavender"] {
   --bg: #f5f3fb; --surface: #ffffff; --surface-2: #ece8f7;
@@ -60,6 +62,8 @@
   --accent: #7a6fc0; --accent2: #6a9a76;
   --why-bg: #ece8f7; --why-border: #ddd7ef;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
+
+  --foot-img: url("../img/footers/lavender.jpg");
 }
 [data-theme="mint"] {
   --bg: #eef8f3; --surface: #ffffff; --surface-2: #e0f0e8;
@@ -68,6 +72,8 @@
   --accent: #35837e; --accent2: #6f9a58;
   --why-bg: #e0f0e8; --why-border: #cfe6dc;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
+
+  --foot-img: url("../img/footers/mint.jpg");
 }
 [data-theme="peach"] {
   --bg: #fdf6ef; --surface: #fffdfb; --surface-2: #f9ece0;
@@ -76,6 +82,8 @@
   --accent: #c26a3c; --accent2: #7a9a5a;
   --why-bg: #f9ece0; --why-border: #f0e0d0;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
+
+  --foot-img: url("../img/footers/peach.jpg");
 }
 [data-theme="rose"] {
   --bg: #fdf4f6; --surface: #ffffff; --surface-2: #f9e7ec;
@@ -84,6 +92,8 @@
   --accent: #c25f7e; --accent2: #6f9466;
   --why-bg: #f9e7ec; --why-border: #f2dae1;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
+
+  --foot-img: url("../img/footers/rose.jpg");
 }
 [data-theme="ocean"] {
   --bg: #eef8fa; --surface: #ffffff; --surface-2: #dff0f4;
@@ -92,6 +102,8 @@
   --accent: #2f87a3; --accent2: #5f9a6a;
   --why-bg: #dff0f4; --why-border: #cfe6eb;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
+
+  --foot-img: url("../img/footers/ocean.jpg");
 }
 [data-theme="low"] {
   --bg: #eef1f3; --surface: #f6f8f9; --surface-2: #eaedef;
@@ -100,6 +112,8 @@
   --accent: #94b4c3; --accent2: #a9c5a5;
   --why-bg: #eaedef; --why-border: #e2e6e9;
   --hold-bg: #f4efe3; --hold-text: #8a8172; --hold-border: #e8e0cf;
+
+  --foot-img: url("../img/footers/low.jpg");
 }
 [data-theme="high"] {
   --bg: #000000; --surface: #0b0d10; --surface-2: #16191e;
@@ -108,6 +122,8 @@
   --accent: #56e0ff; --accent2: #b7ff5e;
   --why-bg: #16191e; --why-border: #ffffff;
   --hold-bg: #2a2105; --hold-text: #ffe066; --hold-border: #ffe066;
+
+  --foot-img: url("../img/footers/high.jpg");
 }
 [data-theme="dark"] {
   --bg: #151a20; --surface: #1e242b; --surface-2: #252c34;
@@ -116,6 +132,8 @@
   --accent: #6fa9c7; --accent2: #8fbf88;
   --why-bg: #252c34; --why-border: #323b45;
   --hold-bg: #3a3320; --hold-text: #f0dca6; --hold-border: #5c5030;
+
+  --foot-img: url("../img/footers/dark.jpg");
 }
 [data-theme="midnight"] {
   --bg: #0a0f1e; --surface: #121a30; --surface-2: #1a2440;
@@ -124,6 +142,8 @@
   --accent: #6fa8ff; --accent2: #67d6a5;
   --why-bg: #1a2440; --why-border: #2c3a5e;
   --hold-bg: #1c2745; --hold-text: #a9c6f5; --hold-border: #3d5585;
+
+  --foot-img: url("../img/footers/midnight.jpg");
 }
 [data-theme="warm"] {
   --bg: #211a14; --surface: #2b221a; --surface-2: #352a20;
@@ -132,6 +152,8 @@
   --accent: #d9a05f; --accent2: #93b877;
   --why-bg: #352a20; --why-border: #4a3c2e;
   --hold-bg: #3a3020; --hold-text: #f0dca6; --hold-border: #5c4c2e;
+
+  --foot-img: url("../img/footers/warm.jpg");
 }
 
 /* Motifs off switch (home page background patterns) */
@@ -214,13 +236,22 @@ a:hover, a:focus-visible { text-decoration: underline; }
   color: var(--dim);
   text-align: center;
 }
-.foot-scene { display: block; padding-top: .4rem; }
-.foot-scene svg {
+.foot-scene {
+  position: relative;
   display: block;
   width: min(100%, 1080px);
-  height: auto;
-  max-height: 190px;
+  aspect-ratio: 1100 / 160;
   margin: 0 auto;
+  padding-top: .4rem;
+  /* One generated panorama per palette, painted from --foot-img so it
+     tracks the theme switch. The twinkles stay inline SVG on top. */
+  background: var(--foot-img) center / cover no-repeat;
+}
+.foot-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .foot-phrase { margin: .3rem 0 0; font-size: .95rem; font-weight: 700; color: var(--text); }
 .foot-phrase a { color: var(--accent); }
