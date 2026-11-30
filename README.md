@@ -15,12 +15,8 @@ The site behind the collection — the menu and staff resources for every tool.
 | `ideas.html` | The Ideas Engine — themed suggestion form; posts to a Google Sheet via the Apps Script backend |
 | `ideas-engine/` | Backend for the Ideas Engine — `Code.gs` (the Apps Script) + `SETUP.md` (deploy steps) |
 | `resources.html` | Resources hub — dropdown picks the tool, then its resource cards load on the page |
-| `quick-start.html` | Work Cycle Timer quick start (one page) |
-| `user-guide.html` | Work Cycle Timer full user guide |
-| `settings-ref.html` | Work Cycle Timer settings reference |
-| `troubleshooting.html` | Work Cycle Timer troubleshooting FAQ |
-| `scenarios.html` | Work Cycle Timer scenario walkthroughs |
-| `glossary.html` | Work Cycle Timer glossary |
+| `resources/` | Staff resources, **one folder per tool**: `resources/<tool>/quick-start.html`, `guide.html`, `troubleshooting.html` for all five tools, plus the Work Cycle Timer's `settings-ref.html`, `scenarios.html` and `glossary.html` |
+| `quick-start.html` … `glossary.html` | Redirect stubs — the six old root URLs, each sending browsers and bookmarks to `resources/work-cycle-timer/…` |
 | `site.css` | Shared styling + print styles for every page |
 | `site.js` | Shared color palette — applies the remembered theme before first paint, injects the 🎨 Palette header button on every page, and holds `TOOLS` (the list behind the Ideas Engine's tool dropdown) |
 | `toolshed-logo.png` | The home hero logo — cartoon shed + wordmark (600×335, transparent background) |
@@ -67,8 +63,13 @@ including the app, with no app release.
    `path`, `blurb` and `group` (a `toolGroups` id — `"practice"` for
    student-facing games, `"classroom"` for teacher-forward tools;
    anything else lands in a fallback "More tools" section).
-3. Add its staff resources as pages here, then add one `pages` entry per
-   page with `"kind": "resource"` and the tool's `id`.
+3. Add its staff resources in **`resources/<tool-id>/`** — three pages,
+   `quick-start.html`, `guide.html` and `troubleshooting.html`, each
+   linking back to the site root with `../../` prefixes. Then add one
+   `pages` entry per page in the manifest with `"kind": "resource"`,
+   the tool's `id`, and a `blurb` (the Resources hub prints it on the
+   card). Add the same paths to `PAGE_NAMES` in `site.js` so the home
+   page's jump-back card can name them.
 4. Every new page needs `<script src="site.js"></script>` in its `<head>`
    right after the site.css link — it applies the shared palette before
    first paint (no flash), adds the 🎨 Palette button to the header, and

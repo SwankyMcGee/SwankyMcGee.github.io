@@ -29,46 +29,97 @@
     site-manifest.json by site.js (initResources). Everything between
     the tool-picker and the closing note is the no-JS / offline
     fallback; when the manifest loads it is replaced wholesale.
+    Each tool keeps its own folder under resources/<tool>/ — add a
+    card here and a matching "kind": "resource" entry in the manifest.
   -->
   <div class="tool-picker">
     <label for="toolSelect">Show resources for</label>
     <select id="toolSelect">
       <option value="" selected>Select a tool…</option>
+      <option value="math-playground">Math Playground</option>
+      <option value="word-workshop">Word Workshop</option>
       <option value="work-cycle-timer">Work Cycle Timer</option>
+      <option value="morning-work">Morning Work</option>
+      <option value="our-day">Our Day</option>
     </select>
   </div>
 
   <p class="meta" id="pickerHint">Choose a tool above to see its staff resources.</p>
 
+  <!-- Math Playground resources -->
+  <section class="tool-group" data-tool="math-playground">
+    <h2>Math Playground</h2>
+    <div class="cards">
+      <a class="card" href="resources/math-playground/quick-start.html">
+        <h3>Quick start</h3>
+        <p>One page: open it, set the grade and operations, hold to play, read the score.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/math-playground/guide.html">
+        <h3>Guide</h3>
+        <p>The home page, all four games, a five-problem round, and every setting.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/math-playground/troubleshooting.html">
+        <h3>Troubleshooting</h3>
+        <p>Holds that don't fire, greyed-out operations, no sound, the score won't reset.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Word Workshop resources -->
+  <section class="tool-group" data-tool="word-workshop">
+    <h2>Word Workshop</h2>
+    <div class="cards">
+      <a class="card" href="resources/word-workshop/quick-start.html">
+        <h3>Quick start</h3>
+        <p>One page: open it, pick a grade, hear every word read aloud, play five questions.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/word-workshop/guide.html">
+        <h3>Guide</h3>
+        <p>Grades, each game's practice choices, the four games, and how the score works.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/word-workshop/troubleshooting.html">
+        <h3>Troubleshooting</h3>
+        <p>Holds that don't fire, no speech, questions too easy or hard, the score won't reset.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- Work Cycle Timer resources -->
   <section class="tool-group" data-tool="work-cycle-timer">
+    <h2>Work Cycle Timer</h2>
     <div class="cards">
-      <a class="card" href="quick-start.html">
+      <a class="card" href="resources/work-cycle-timer/quick-start.html">
         <h3>Quick start</h3>
         <p>One page: open it, set the timers, hold Start, read the dials.</p>
         <span class="go">Read →</span>
       </a>
-      <a class="card" href="user-guide.html">
+      <a class="card" href="resources/work-cycle-timer/user-guide.html">
         <h3>Full user guide</h3>
         <p>Task-by-task, organised to match the app's own settings tabs.</p>
         <span class="go">Read →</span>
       </a>
-      <a class="card" href="settings-ref.html">
+      <a class="card" href="resources/work-cycle-timer/settings-ref.html">
         <h3>Settings reference</h3>
         <p>Every setting: where it lives, its default, and what it does.</p>
         <span class="go">Read →</span>
       </a>
-      <a class="card" href="troubleshooting.html">
+      <a class="card" href="resources/work-cycle-timer/troubleshooting.html">
         <h3>Troubleshooting</h3>
         <p>Tapped and nothing happened? No sound? Settings not remembered?</p>
         <span class="go">Read →</span>
       </a>
-      <a class="card" href="scenarios.html">
+      <a class="card" href="resources/work-cycle-timer/scenarios.html">
         <h3>Scenario walkthroughs</h3>
         <p>Four ready-made setups — a standard day, three cycles, calm sensory, silent classroom.</p>
         <span class="go">Read →</span>
       </a>
-      <a class="card" href="glossary.html">
+      <a class="card" href="resources/work-cycle-timer/glossary.html">
         <h3>Glossary</h3>
         <p>Every term in plain language: pad, cycle, hold to activate, layout…</p>
         <span class="go">Read →</span>
@@ -76,7 +127,53 @@
     </div>
   </section>
 
-  <p class="meta">More tools' resources will appear in the dropdown as tools are added.</p>
+  <!-- Morning Work resources -->
+  <section class="tool-group" data-tool="morning-work">
+    <h2>Morning Work</h2>
+    <div class="cards">
+      <a class="card" href="resources/morning-work/quick-start.html">
+        <h3>Quick start</h3>
+        <p>One page: choose the parts, hold Start, work through them one at a time.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/morning-work/guide.html">
+        <h3>Guide</h3>
+        <p>The chooser, the four parts, skipping, and the recap sheet.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/morning-work/troubleshooting.html">
+        <h3>Troubleshooting</h3>
+        <p>Holds that don't fire, no sound, yesterday's answers, settings not remembered.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Our Day resources -->
+  <section class="tool-group" data-tool="our-day">
+    <h2>Our Day</h2>
+    <div class="cards">
+      <a class="card" href="resources/our-day/quick-start.html">
+        <h3>Quick start</h3>
+        <p>One page: build the week in Setup, leave Today open, gentle reminders all day.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/our-day/guide.html">
+        <h3>Guide</h3>
+        <p>Both pages, every block field, reminders, the board, and exporting.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="resources/our-day/troubleshooting.html">
+        <h3>Troubleshooting</h3>
+        <p>Empty board, no reminder, wrong times, moving the schedule to a new computer.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="meta">Every tool keeps its staff resources in its own folder, three pages each —
+    quick start, guide and troubleshooting. The Work Cycle Timer also has a settings reference,
+    scenario walkthroughs and a glossary.</p>
 </main>
 
 <footer class="site-foot">
@@ -86,4 +183,3 @@
 
 </body>
 </html>
-

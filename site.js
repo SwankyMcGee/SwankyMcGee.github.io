@@ -18,19 +18,50 @@ const SITE_KEY = 'workCycleTimer.site.v1';
    (any distinct string — a date works) every time the ribbon text
    changes with a major patch: a dismissal only hides the version it
    was recorded against, so a bumped ribbon re-shows for everyone. */
-const NEWS_VERSION = '2026-11-28';
+const NEWS_VERSION = '2026-11-29';
 const IDEAS_ENDPOINT =
   'https://script.google.com/macros/s/AkfycbzZG7bLh8EQTsnZN8pfkHiry_gQMT2PFggl7M4Ku1RAUjDgpHDGczpla_dsEXhmIA4jDw/exec';
 
+/* Names for the "Pick up where you left off" card on the home page,
+   keyed by the path relative to the site root — that key is also the
+   href the card uses, so it must resolve from the root. Site pages are
+   keyed by filename; staff resources live at resources/<tool>/<page>
+   and are keyed by that folder path. The six old root URLs stay listed
+   too: they redirect to the timer's pages, and last week's saved value
+   still names them. */
 const PAGE_NAMES = {
   'tools.html': 'Tools',
   'resources.html': 'Resources',
-  'quick-start.html': 'Quick start',
-  'user-guide.html': 'User guide',
-  'settings-ref.html': 'Settings reference',
-  'troubleshooting.html': 'Troubleshooting',
-  'scenarios.html': 'Scenarios',
-  'glossary.html': 'Glossary'
+
+  'resources/work-cycle-timer/quick-start.html': 'Quick start · Work Cycle Timer',
+  'resources/work-cycle-timer/user-guide.html': 'Full user guide · Work Cycle Timer',
+  'resources/work-cycle-timer/settings-ref.html': 'Settings reference · Work Cycle Timer',
+  'resources/work-cycle-timer/troubleshooting.html': 'Troubleshooting · Work Cycle Timer',
+  'resources/work-cycle-timer/scenarios.html': 'Scenarios · Work Cycle Timer',
+  'resources/work-cycle-timer/glossary.html': 'Glossary · Work Cycle Timer',
+
+  'resources/math-playground/quick-start.html': 'Quick start · Math Playground',
+  'resources/math-playground/guide.html': 'Guide · Math Playground',
+  'resources/math-playground/troubleshooting.html': 'Troubleshooting · Math Playground',
+
+  'resources/word-workshop/quick-start.html': 'Quick start · Word Workshop',
+  'resources/word-workshop/guide.html': 'Guide · Word Workshop',
+  'resources/word-workshop/troubleshooting.html': 'Troubleshooting · Word Workshop',
+
+  'resources/morning-work/quick-start.html': 'Quick start · Morning Work',
+  'resources/morning-work/guide.html': 'Guide · Morning Work',
+  'resources/morning-work/troubleshooting.html': 'Troubleshooting · Morning Work',
+
+  'resources/our-day/quick-start.html': 'Quick start · Our Day',
+  'resources/our-day/guide.html': 'Guide · Our Day',
+  'resources/our-day/troubleshooting.html': 'Troubleshooting · Our Day',
+
+  'quick-start.html': 'Quick start · Work Cycle Timer',
+  'user-guide.html': 'Full user guide · Work Cycle Timer',
+  'settings-ref.html': 'Settings reference · Work Cycle Timer',
+  'troubleshooting.html': 'Troubleshooting · Work Cycle Timer',
+  'scenarios.html': 'Scenarios · Work Cycle Timer',
+  'glossary.html': 'Glossary · Work Cycle Timer'
 };
 
 /* Fallback tool list (manifest is source of truth) */
@@ -142,6 +173,7 @@ function resourceSectionsHtml(tools, pages) {
     const cards = mine.map((p) =>
       '<a class="card" href="' + escAttr(p.path) + '">' +
         '<h3>' + esc(p.title) + '</h3>' +
+        (p.blurb ? '<p>' + esc(p.blurb) + '</p>' : '') +
         '<span class="go">Read →</span>' +
       '</a>').join('');
     return '<section class="tool-group" data-tool="' + escAttr(tool.id) + '">' +
@@ -371,10 +403,29 @@ function initHome() {
   }
 }
 
+/* The page's key in PAGE_NAMES: its path relative to the site root.
+   The longest matching key wins, so resources/our-day/guide.html
+   outranks the bare guide.html of an old root URL if both exist.
+   Works from a server and from file:// alike, since the key is only
+   ever a suffix of the real path. */
+function pageKey() {
+  let path = location.pathname;
+  try { path = decodeURIComponent(path); } catch (err) { /* keep raw */ }
+  path = path.replace(/\\/g, '/');
+  let best = '';
+  for (const key of Object.keys(PAGE_NAMES)) {
+    if (key.length > best.length &&
+        (path === '/' + key || path.endsWith('/' + key))) {
+      best = key;
+    }
+  }
+  return best;
+}
+
 function recordLastPage() {
-  const file = location.pathname.split('/').pop() || 'index.html';
-  if (!PAGE_NAMES[file]) return;
-  try { localStorage.setItem(SITE_KEY, JSON.stringify({ last: file })); } catch (err) {}
+  const key = pageKey();
+  if (!key || !PAGE_NAMES[key]) return;
+  try { localStorage.setItem(SITE_KEY, JSON.stringify({ last: key })); } catch (err) {}
 }
 
 /* ---------- Palette picker (site-specific, more sophisticated) ---------- */

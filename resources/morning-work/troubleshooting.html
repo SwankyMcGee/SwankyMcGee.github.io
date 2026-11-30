@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting — Morning Work — The Learning Toolshed</title>
+<link rel="stylesheet" href="../../toolshed-common/css/toolshed-common.css">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../toolshed-common/js/toolshed-common.js"></script>
+<script src="../../site.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="../../index.html">The Learning Toolshed</a>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="../../index.html">Home</a>
+    <a href="../../tools.html">Tools</a>
+    <a href="../../resources.html">Resources</a>
+  </nav>
+</header>
+<div class="subbar">
+  <nav class="site-nav" aria-label="Resource pages">
+    <a href="../../resources.html">All resources</a>
+    <a href="quick-start.html">Quick start</a>
+    <a href="guide.html">Guide</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+</div>
+
+<main>
+  <h1>Troubleshooting</h1>
+  <p class="meta">Morning Work · what to try, in order · App state: November 2026</p>
+
+  <h2>I tapped a button and nothing happened</h2>
+  <p><strong>Hold it.</strong> The delicate controls need a continuous hold — one second for
+    <span class="lbl">Start morning work</span>, <span class="lbl">Skip</span>,
+    <span class="lbl">Start over</span>, <span class="lbl">Chime</span>,
+    <span class="lbl">Fullscreen</span> and <span class="lbl">Home</span>, three seconds for the gear
+    &#9881;. Watch the thin bar fill along the button while you press. A quick tap does nothing on
+    purpose. <span class="lbl">Next &rarr;</span> and
+    <span class="lbl">Change which parts we do</span> are ordinary taps.</p>
+
+  <h2>The chooser won't start — it says <span class="lbl">Pick at least one part to start.</span></h2>
+  <p>Every part has been toggled off. Tap at least one card until it reads
+    <span class="lbl">&#10003; Included</span>, then hold
+    <span class="lbl">Start morning work</span> for one second. Any single part makes a valid
+    morning.</p>
+
+  <h2>I need to change which parts we do</h2>
+  <p>Hold the gear &#9881; for <strong>3 seconds</strong> — the chooser reopens with the current
+    picks. You can also reach it from the recap screen via
+    <span class="lbl">Change which parts we do</span>. Changes save as you make them; there is no
+    Save button.</p>
+
+  <h2>It jumped to yesterday's answers, or showed last week's weather</h2>
+  <p>It shouldn't — answers clear automatically whenever the calendar day changes. What persists is
+    only the <em>choice of parts</em>, which is meant to. If an old answer does appear, the browser
+    clock is likely wrong (or the machine was asleep across midnight): check the device's date and
+    time, then reload.</p>
+
+  <h2>The date part keeps getting it wrong</h2>
+  <p>The fill-ins use the device's real calendar. If the machine's date is wrong, the blank can't be
+    answered correctly — fix the clock. Otherwise: after <strong>two</strong> wrong tries the correct
+    choice blinks until tapped, and <span class="lbl">Skip</span> (hold 1 second) writes the real
+    values straight in, so the sheet still reads true either way.</p>
+
+  <h2>No sound</h2>
+  <ol class="steps">
+    <li><strong>Check the chime switch.</strong> Hold <span class="lbl">Chime: on</span> for one
+      second; the label flips between <span class="lbl">Chime: on</span> and
+      <span class="lbl">Chime: off</span>.</li>
+    <li><strong>Check the device volume</strong> and whether the tablet or laptop is muted.</li>
+    <li><strong>Sound only ever starts after a tap.</strong> Nothing plays on page load — that is
+      deliberate.</li>
+  </ol>
+  <p>Wrong answers are always silent, even with the chime on. Only correct answers and the finish
+    make a sound.</p>
+
+  <h2>Settings aren't remembered</h2>
+  <p>The chosen parts, answers and chime live in this browser's local storage. They will not follow
+    you if you:</p>
+  <ul>
+    <li>switch browser, device or computer — each keeps its own copy;</li>
+    <li>use a private/incognito window — it forgets everything when it closes;</li>
+    <li>have local storage blocked by school IT policy or a "block third-party cookies" setting.</li>
+  </ul>
+  <p>If local storage is blocked the routine still runs normally — the chooser will simply reappear
+    next launch. Clearing the site's data has the same effect.</p>
+
+  <h2>The page looks different from what I expected</h2>
+  <p>Eleven color palettes are shared across the whole Toolshed, and one may have been picked on
+    another tool. Click &#127912; <span class="lbl">Palette</span> and choose
+    <span class="lbl">Calm</span> to return to the default. The wording, layout and the Zones chart
+    stay the same in every palette.</p>
+
+  <h2>Our Day's reminder notice isn't showing here</h2>
+  <p>The small top-right notice from Our Day appears only when this page is served from the Toolshed
+    site (<span class="lbl">swankymcgee.github.io</span>) and Our Day has a schedule with reminders
+    turned on. Opened straight from disk, the tool stays fully offline and no request is ever made —
+    that's expected, not a fault.</p>
+
+  <h2>Still stuck?</h2>
+  <p>Work through the <a href="quick-start.html">quick start</a> once from the top — most issues are
+    a hold that was too short, or no part being included. For the full behaviour of every setting,
+    see the <a href="guide.html">guide</a>. If something genuinely looks broken, send it through the
+    <a href="../../ideas.html">Ideas Engine</a>.</p>
+</main>
+
+<footer class="site-foot">
+  <p class="foot-phrase">Staff resources for <a href="../../index.html">The Learning Toolshed</a></p>
+  <p class="foot-meta"><a href="../../index.html">Home</a> &#183; App state: November 2026</p>
+</footer>
+
+</body>
+</html>
