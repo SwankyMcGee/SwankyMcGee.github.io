@@ -30,7 +30,7 @@
 
    Each tool provides its own:
      - tool-specific settings key (e.g., 'workCycleTimer.morning.v1')
-     - tool-specific parts/games config
+     - tool-specific parts/activities config
      - tool-specific init*() function called after initCommon()
    ============================================================ */
 

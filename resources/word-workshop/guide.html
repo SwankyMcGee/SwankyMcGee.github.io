@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <title>Guide — Word Workshop — The Learning Toolshed</title>
+<meta name="description" content="Word Workshop — task by task. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
+<meta property="og:title" content="Guide — Word Workshop — The Learning Toolshed">
+<meta property="og:description" content="Word Workshop — task by task. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Learning Toolshed">
+<meta property="og:url" content="https://thelearningtoolshed.com/resources/word-workshop/guide.html">
+<link rel="canonical" href="https://thelearningtoolshed.com/resources/word-workshop/guide.html">
 <link rel="stylesheet" href="../../toolshed-common/css/toolshed-common.css">
 <link rel="stylesheet" href="../../site.css">
 <script src="../../toolshed-common/js/toolshed-common.js"></script>
@@ -16,14 +27,14 @@
   <nav class="site-nav" aria-label="Site pages">
     <a href="../../index.html">Home</a>
     <a href="../../tools.html">Tools</a>
-    <a href="../../resources.html">Resources</a>
+    <a href="../../resources.html" aria-current="location">Resources</a>
   </nav>
 </header>
 <div class="subbar">
   <nav class="site-nav" aria-label="Resource pages">
     <a href="../../resources.html">All resources</a>
     <a href="quick-start.html">Quick start</a>
-    <a href="guide.html">Guide</a>
+    <a href="guide.html" aria-current="page">Guide</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </nav>
 </div>
@@ -37,13 +48,13 @@
     <tr><th>Part</th><th>What it is for</th></tr>
     <tr><td><span class="lbl">What should we practice?</span></td>
       <td>The <span class="lbl">Grade level</span> row (K, 1, 2 &hellip; 9&ndash;12). It applies to
-        every game and is remembered; the note reads
+        every activity and is remembered; the note reads
         <span class="lbl">Grade 2 &middot; every game uses this grade.</span></td></tr>
     <tr><td><span class="lbl">Continue: &hellip;</span> strip</td>
-      <td>Appears after a game has been played. One click returns to it, at the same grade and
+      <td>Appears after an activity has been played. One click returns to it, at the same grade and
         practice choices.</td></tr>
     <tr><td><span class="lbl">Pick a game</span></td>
-      <td>The four game cards. The grade and practice chips live on each game page, since each game
+      <td>The four activity cards. The grade and practice chips live on each activity page, since each activity
         practises something different.</td></tr>
   </table>
 
@@ -61,12 +72,12 @@
   <p>Changing the grade changes the vocabulary bank, the story lengths and the sentence complexity —
     not just the label.</p>
 
-  <h2>3. Practice choices, per game</h2>
-  <p>Each game page shows a second row of chips under the grade. These are the choices that actually
-    shape that game's content, and the setup note always prints what is on:
+  <h2>3. Practice choices, per activity</h2>
+  <p>Each activity page shows a second row of chips under the grade. These are the choices that actually
+    shape that activity's content, and the setup note always prints what is on:
     <span class="lbl">Grade 2 &middot; practicing: Capital letters, Punctuation.</span></p>
   <table>
-    <tr><th>Game</th><th>Practice choices</th></tr>
+    <tr><th>Activity</th><th>Practice choices</th></tr>
     <tr><td><span class="lbl">Word Match</span></td>
       <td>Animals &middot; Food &middot; Feelings &middot; Actions &middot; School &middot; Nature</td></tr>
     <tr><td><span class="lbl">Story Time</span></td>
@@ -76,12 +87,12 @@
     <tr><td><span class="lbl">Word Builder</span></td>
       <td>Short vowels &middot; Long vowels &middot; Blends &middot; Digraphs &middot; Sight words</td></tr>
   </table>
-  <p class="meta">Chips toggle independently, but a game can never be left with none on — turning the
+  <p class="meta">Chips toggle independently, but an activity can never be left with none on — turning the
     last one off simply leaves it on.</p>
 
-  <h2>4. The four games</h2>
+  <h2>4. The four activities</h2>
   <table>
-    <tr><th>Game</th><th>The student's job</th></tr>
+    <tr><th>Activity</th><th>The student's job</th></tr>
     <tr><td><span class="lbl">Word Match</span></td>
       <td>A definition is read aloud; tap the picture that matches. Each word lights up as it is
         spoken, beside its picture symbol.</td></tr>
@@ -101,7 +112,7 @@
       counts up; the score pill shows the running total of successes.</li>
     <li><strong>The question is read first, then judged.</strong> The words are highlighted as they
       are spoken, so the student can follow along. A reading that runs long is capped at twelve
-      seconds so nothing ever hangs, and if the device has no voice available the game simply
+      seconds so nothing ever hangs, and if the device has no voice available the activity simply
       continues in silence.</li>
     <li><strong>A correct answer</strong> gets a short congratulation (spoken too), a soft chime if
       the chime is on, and one point.</li>
@@ -147,12 +158,12 @@
     <tr><td><span class="lbl">workCycleTimer.settings.v1</span></td>
       <td>The color palette and the background-pattern switch — shared across every Toolshed tool.</td></tr>
     <tr><td><span class="lbl">workCycleTimer.word.v1</span></td>
-      <td>Grade, the per-game practice choices, chime on/off, the last game played, and the score
+      <td>Grade, the per-activity practice choices, chime on/off, the last activity played, and the score
         total.</td></tr>
   </table>
   <p>Both live in the browser's local storage on that machine only. Nothing is sent anywhere, there
     is no account, and a different browser or computer keeps its own copy. If local storage is
-    blocked, the games still run — the picks and score just won't be remembered.</p>
+    blocked, the activities still run — the picks and score just won't be remembered.</p>
 
   <p>Stuck? See <a href="troubleshooting.html">troubleshooting</a>, or go back to the
     <a href="quick-start.html">quick start</a>.</p>

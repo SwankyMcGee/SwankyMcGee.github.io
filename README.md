@@ -11,7 +11,7 @@ The site behind the collection — the menu and staff resources for every tool.
 | Page | What it is |
 |---|---|
 | `index.html` | Home — logo hero (`toolshed-logo.png`, transparent, straight on the themed background), chooser **doors** (Tools / Resources / The Ideas Engine), jump-back card, quick links, what's-new ribbon |
-| `tools.html` | Tools hub — grouped cards (Practice games, Teaching tools) + The Ideas Engine, rendered from `site-manifest.json` |
+| `tools.html` | Tools hub — grouped cards (Practice activities, Teaching tools) + The Ideas Engine, rendered from `site-manifest.json` |
 | `ideas.html` | The Ideas Engine — themed suggestion form; posts to a Google Sheet via the Apps Script backend |
 | `ideas-engine/` | Backend for the Ideas Engine — `Code.gs` (the Apps Script) + `SETUP.md` (deploy steps) |
 | `resources.html` | Resources hub — dropdown picks the tool, then its resource cards load on the page |
@@ -61,7 +61,7 @@ including the app, with no app release.
 2. Add the tool to `site-manifest.json`: an entry in `tools` with its
    `id` (a stable slug — this is the key, not the name), `name`,
    `path`, `blurb` and `group` (a `toolGroups` id — `"practice"` for
-   student-facing games, `"classroom"` for teacher-forward tools;
+   student-facing practice activities, `"classroom"` for teacher-forward tools;
    anything else lands in a fallback "More tools" section).
 3. Add its staff resources in **`resources/<tool-id>/`** — three pages,
    `quick-start.html`, `guide.html` and `troubleshooting.html`, each

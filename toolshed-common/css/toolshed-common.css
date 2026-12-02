@@ -19,7 +19,7 @@
      - .lbl utility for exact on-screen wording
 
    Each tool adds its own stylesheet AFTER this one for tool-specific
-   components (dials, games, morning parts, etc.).
+   components (dials, activities, morning parts, etc.).
    ============================================================ */
 
 /* ---------- Theme tokens ----------

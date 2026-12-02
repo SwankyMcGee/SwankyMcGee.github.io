@@ -10,7 +10,7 @@
   },
 
   "toolGroups": [
-    { "id": "practice", "label": "Practice games", "note": "Calm educational games students can play on their own — every number and word is read aloud." },
+    { "id": "practice", "label": "Practice activities", "note": "Calm educational activities students can work through on their own — every number and word is read aloud." },
     { "id": "classroom", "label": "Teaching tools", "note": "Teacher-forward tools for running the rhythm of the day." }
   ],
 
@@ -22,7 +22,7 @@
       "path": "/math-playground/",
       "repoPath": "/math-playground/",
       "group": "practice",
-      "blurb": "Four calm math games — Counters, Number Line, Facts and Story Problems. Pick a grade and what to practice. The score only counts successes."
+      "blurb": "Four calm math activities — Counters, Number Line, Facts and Story Problems. Pick a grade and what to practice. The score only counts successes."
     },
     {
       "id": "word-workshop",
@@ -31,7 +31,7 @@
       "path": "/word-workshop/",
       "repoPath": "/word-workshop/",
       "group": "practice",
-      "blurb": "Four calm word games — Word Match, Story Time, Sentence Sense and Word Builder. Every word is read aloud as you tap it, with picture symbols to match."
+      "blurb": "Four calm word activities — Word Match, Story Time, Sentence Sense and Word Builder. Every word is read aloud as you tap it, with picture symbols to match."
     },
     {
       "id": "work-cycle-timer",
@@ -94,11 +94,11 @@
     { "path": "/word-workshop/builder.html", "title": "Word Builder", "tool": "word-workshop", "kind": "tool" },
 
     { "path": "/resources/math-playground/quick-start.html", "title": "Quick start", "tool": "math-playground", "kind": "resource", "blurb": "One page: open it, set the grade and operations, hold to play, read the score." },
-    { "path": "/resources/math-playground/guide.html", "title": "Guide", "tool": "math-playground", "kind": "resource", "blurb": "The home page, all four games, a five-problem round, and every setting." },
+    { "path": "/resources/math-playground/guide.html", "title": "Guide", "tool": "math-playground", "kind": "resource", "blurb": "The home page, all four activities, a five-problem round, and every setting." },
     { "path": "/resources/math-playground/troubleshooting.html", "title": "Troubleshooting", "tool": "math-playground", "kind": "resource", "blurb": "Holds that don't fire, greyed-out operations, no sound, the score won't reset." },
 
     { "path": "/resources/word-workshop/quick-start.html", "title": "Quick start", "tool": "word-workshop", "kind": "resource", "blurb": "One page: open it, pick a grade, hear every word read aloud, play five questions." },
-    { "path": "/resources/word-workshop/guide.html", "title": "Guide", "tool": "word-workshop", "kind": "resource", "blurb": "Grades, each game's practice choices, the four games, and how the score works." },
+    { "path": "/resources/word-workshop/guide.html", "title": "Guide", "tool": "word-workshop", "kind": "resource", "blurb": "Grades, each activity's practice choices, the four activities, and how the score works." },
     { "path": "/resources/word-workshop/troubleshooting.html", "title": "Troubleshooting", "tool": "word-workshop", "kind": "resource", "blurb": "Holds that don't fire, no speech, questions too easy or hard, the score won't reset." },
 
     { "path": "/resources/work-cycle-timer/quick-start.html", "title": "Quick start", "tool": "work-cycle-timer", "kind": "resource", "blurb": "One page: open it, set the timers, hold Start, read the dials." },

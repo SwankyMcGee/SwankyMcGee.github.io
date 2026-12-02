@@ -19,10 +19,25 @@ a { color: var(--accent); text-decoration: underline; }   /* common sets none; p
 .subbar {
   background: var(--surface-2);
   border-bottom: 1px solid var(--border);
-  padding: .35rem 1.2rem;
+  padding: .4rem 1.2rem;
 }
 
-.subbar .site-nav { font-size: .85rem; }
+/* Line the sub-nav up with the reading column below it, so the page
+   reads as one column instead of a bar pinned to the window edge. */
+.subbar .site-nav {
+  font-size: .85rem;
+  max-width: calc(62rem - 2.4rem);   /* 62rem column minus main's 1.2rem side padding */
+  margin: 0 auto;
+}
+
+/* Current page in any nav — darker, bolder, accent underline.
+   (toolshed-common already handles the colour/weight; this adds the rule.) */
+.site-nav a[aria-current] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline 2px solid var(--accent);
+  text-underline-offset: .22rem;
+}
 
 /* ---------- Page ---------- */
 
@@ -33,7 +48,8 @@ main {
 }
 
 h1 {
-  font-size: 1.7rem;
+  font-size: 1.82rem;
+  letter-spacing: -.01em;
   margin: .4rem 0 .3rem;
 }
 
@@ -59,6 +75,16 @@ p { margin: .45rem 0; }
 
 ul, ol { padding-left: 1.3rem; }
 li { margin: .32rem 0; }
+
+/* ---------- Reading comfort (resource pages) ----------
+   Prose keeps a book-like line length on wide screens while tables and
+   headings keep the full column. Scoped to pages that have a sub-nav, so
+   the home/tools/resources hubs and their card grids are untouched. */
+.subbar + main { line-height: 1.62; }
+
+.subbar + main :where(p, li, dd, .hold, .why, .qa) { max-width: 68ch; }
+
+.subbar + main p.meta { max-width: none; }   /* the subtitle line stays on one line */
 
 /* ---------- Cards (home page) ---------- */
 
@@ -98,7 +124,7 @@ li { margin: .32rem 0; }
 }
 
 /* ---------- Tools hub: grouped sections ----------
-   The hub renders labelled groups (Practice games / Teaching tools)
+   The hub renders labelled groups (Practice activities / Teaching tools)
    plus the Ideas Engine; each group is a heading over its own card
    grid, so the page reads as categories rather than one flat pile. */
 
@@ -190,7 +216,7 @@ li { margin: .32rem 0; }
 .hold,
 .why {
   border-radius: 10px;
-  padding: .6rem .85rem;
+  padding: .7rem .95rem;
   margin: .9rem 0;
   font-size: .95rem;
 }
@@ -212,26 +238,37 @@ li { margin: .32rem 0; }
 
 ol.steps { padding-left: 1.35rem; }
 ol.steps > li { margin: .5rem 0; }
+ol.steps > li::marker { color: var(--accent); font-weight: 700; }
 
-/* ---------- Tables ---------- */
-
+/* ---------- Tables ----------
+   Gentle zebra rows plus an accent rule under the header row, so the eye
+   can follow a row across without losing the header. */
 table {
   border-collapse: collapse;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: .94rem;
-  margin: .6rem 0 1.2rem;
+  font-size: .95rem;
+  margin: .7rem 0 1.3rem;
 }
 
 th, td {
   border: 1px solid var(--border);
-  padding: .5rem .65rem;
+  padding: .55rem .75rem;
   text-align: left;
   vertical-align: top;
 }
 
-th { background: var(--surface-2); color: var(--text); }
+th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+
+tr:first-child th { border-bottom: 2px solid var(--accent); }
+
+tr:nth-child(even) { background: var(--bg); }
+
+/* Narrow screens: let wide tables scroll sideways instead of squeezing. */
+@media (max-width: 640px) {
+  table { display: block; overflow-x: auto; }
+}
 
 /* ---------- FAQ blocks ---------- */
 
@@ -252,9 +289,13 @@ th { background: var(--surface-2); color: var(--text); }
 
 /* ---------- Glossary ---------- */
 
-dl { margin: .5rem 0; }
-dt { font-weight: 700; margin-top: .8rem; color: var(--accent); }
-dd { margin: .15rem 0 0; }
+dl { margin: .7rem 0 1rem; }
+dt { font-weight: 700; margin-top: 1.05rem; color: var(--accent); }
+dd {
+  margin: .2rem 0 0;
+  padding-left: .85rem;
+  border-left: 2px solid var(--border);   /* ties each definition to its term */
+}
 
 /* ---------- Footer (scene, phrase, rotating wisdom come from
      toolshed-common; the hub only keeps it inside the reading column) ---------- */

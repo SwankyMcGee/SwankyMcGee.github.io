@@ -112,7 +112,7 @@ function toolCardsHtml(tools) {
 }
 
 /* ---------- Tools hub (tools.html) ----------
-   Cards render inside labelled sections (Practice games / Teaching
+   Cards render inside labelled sections (Practice activities / Teaching
    tools, from the manifest's toolGroups) plus the Ideas Engine —
    a site page, not a tool, so it's appended here rather than kept
    in manifest.tools (where it would leak into the Resources picker
@@ -412,10 +412,13 @@ function pageKey() {
   let path = location.pathname;
   try { path = decodeURIComponent(path); } catch (err) { /* keep raw */ }
   path = path.replace(/\\/g, '/');
+  /* Some hosts serve extensionless URLs (/guide instead of /guide.html,
+     as Cloudflare Pages does), so a page matches with or without .html. */
+  const candidates = path.endsWith('.html') ? [path] : [path, path + '.html'];
   let best = '';
   for (const key of Object.keys(PAGE_NAMES)) {
     if (key.length > best.length &&
-        (path === '/' + key || path.endsWith('/' + key))) {
+        candidates.some(p => p === '/' + key || p.endsWith('/' + key))) {
       best = key;
     }
   }
