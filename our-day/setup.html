@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup — Our Day — The Learning Toolshed</title>
+<link rel="icon" href="data:,">
+<script>
+/* Apply the shared palette before first paint (no flash). */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('workCycleTimer.settings.v1') || '{}');
+    document.documentElement.dataset.theme = s.theme || 'calm';
+  } catch (e) { document.documentElement.dataset.theme = 'calm'; }
+})();
+</script>
+<link rel="stylesheet" href="https://swankymcgee.github.io/toolshed-common/css/toolshed-common.css">
+<link rel="stylesheet" href="ourday.css">
+<script src="https://swankymcgee.github.io/toolshed-common/js/toolshed-common.js"></script>
+</head>
+<body data-page="setup">
+
+<header class="site-head"></header>
+
+<main class="wrap wide">
+
+  <section class="intro">
+    <h1>Setup</h1>
+    <p class="meta">Build the week once &mdash; the <a href="index.html">Today</a> board
+      follows it. Everything saves as it changes, in this browser.</p>
+    <div class="intro-actions">
+      <button type="button" class="ghost-btn" id="sampleBtn">Load a sample day</button>
+      <button type="button" class="ghost-btn" id="exportBtn">Export schedule</button>
+      <label class="ghost-btn file-btn">Import schedule
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </label>
+      <button type="button" class="ghost-btn danger" id="clearBtn">Clear everything</button>
+    </div>
+  </section>
+
+  <section aria-label="Your week">
+    <h2>Your week</h2>
+    <div class="week-scroll">
+      <div id="weekGrid" class="week-grid"></div>
+    </div>
+    <p class="hint">Click any block to change its times, color, room or note.
+      Times can be anything you like &mdash; the day doesn&rsquo;t have to be evenly
+      divided. Use <span class="lbl">Copy&hellip;</span> to reuse a day on another.</p>
+  </section>
+
+  <section class="settings-card" id="settings" aria-label="Reminders and display">
+    <h2>Reminders</h2>
+
+    <div class="set-row">
+      <span class="set-label">Remind me before a block starts
+        <span class="set-hint">A gentle banner (plus chime, if on) when it&rsquo;s almost
+          time to switch subjects, rooms or head to lunch. A small notice also slides
+          into the top-right corner of whichever Toolshed page is open.</span>
+      </span>
+      <select id="setLead" aria-label="Reminder lead time">
+        <option value="-1">Off</option>
+        <option value="0">When it starts</option>
+        <option value="1">1 minute before</option>
+        <option value="2">2 minutes before</option>
+        <option value="3">3 minutes before</option>
+        <option value="5">5 minutes before</option>
+        <option value="10">10 minutes before</option>
+      </select>
+    </div>
+
+    <div class="set-row">
+      <span class="set-label">Gentle chime with the reminder
+        <span class="set-hint">Two soft notes. The header&rsquo;s Sound hold button is a
+          quick on/off.</span>
+      </span>
+      <input type="checkbox" id="setChime" aria-label="Gentle chime">
+    </div>
+
+    <!-- Browser notifications are off for now: no permission prompts.
+         Reminders use the banner plus in-site notices (ourday-notify.js).
+    <div class="set-row">
+      <span class="set-label">Also show a browser notification
+        <span class="set-hint">Pops up even when this tab is in the background.</span>
+      </span>
+      <input type="checkbox" id="setNotify" aria-label="Browser notifications">
+      <p class="notify-status" id="notifyStatus"></p>
+    </div>
+    -->
+
+    <h2>The board</h2>
+
+    <div class="set-row">
+      <span class="set-label">Show the Next card
+        <span class="set-hint">The dashed card beside &ldquo;Now&rdquo; with what&rsquo;s
+          coming up.</span>
+      </span>
+      <input type="checkbox" id="setNext" aria-label="Show the Next card">
+    </div>
+
+    <div class="set-row">
+      <span class="set-label">Tick blocks off automatically
+        <span class="set-hint">Off by default: normally the class checks each block off
+          together. Turn on and finished blocks mark themselves done.</span>
+      </span>
+      <input type="checkbox" id="setAuto" aria-label="Auto-check finished blocks">
+    </div>
+
+    <h2>Palette</h2>
+    <div class="set-row">
+      <span class="set-label">Color theme
+        <span class="set-hint">Shared with every Toolshed tool &mdash; changing it here
+          changes it everywhere.</span>
+      </span>
+      <span class="theme-wrap" id="themeWrap">
+        <button type="button" class="theme-btn" id="themeBtn">
+          Palette: <span id="themeLabel">Calm</span> &#9662;
+        </button>
+        <div class="theme-panel" id="themePanel" hidden></div>
+      </span>
+    </div>
+
+    <p class="hint" style="margin-top:1rem">Your schedule lives in this browser only,
+      like the other Toolshed tools. Use <span class="lbl">Export schedule</span> to back
+      it up or carry it to another computer.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot"></footer>
+
+<!-- Block add / edit -->
+<dialog id="blockDialog" aria-labelledby="blockDlgTitle">
+  <form id="blockForm" novalidate>
+    <h2 id="blockDlgTitle">Add block</h2>
+
+    <label for="fSubject">Subject</label>
+    <input type="text" id="fSubject" maxlength="60" autocomplete="off"
+           placeholder="e.g. Math" required>
+
+    <div class="time-row">
+      <div>
+        <label for="fStart">Starts</label>
+        <input type="time" id="fStart" required>
+      </div>
+      <div>
+        <label for="fEnd">Ends</label>
+        <input type="time" id="fEnd" required>
+      </div>
+    </div>
+
+    <fieldset class="color-row">
+      <legend>Color</legend>
+      <div class="swatches" id="fSwatches"></div>
+      <label class="custom-color" for="fCustom">Custom
+        <input type="color" id="fCustom" value="#4d84a6">
+      </label>
+    </fieldset>
+
+    <label for="fLoc">Where (optional)</label>
+    <input type="text" id="fLoc" maxlength="60" autocomplete="off"
+           placeholder="e.g. Craft room, Cafeteria">
+
+    <label for="fNote">Note on the board (optional)</label>
+    <input type="text" id="fNote" maxlength="120" autocomplete="off"
+           placeholder="e.g. Bring your journal">
+
+    <p class="form-warn" id="fWarn" hidden></p>
+
+    <div class="dlg-actions">
+      <button type="submit" class="btn">Save</button>
+      <button type="button" class="ghost-btn" id="fDup">Copy to next day</button>
+      <button type="button" class="ghost-btn danger" id="fDel">Delete</button>
+      <button type="button" class="ghost-btn" id="fCancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Copy a day to another day -->
+<dialog id="copyDialog" aria-labelledby="copyDlgTitle">
+  <form id="copyForm" novalidate>
+    <h2 id="copyDlgTitle">Copy day</h2>
+    <p id="copyInfo" class="meta"></p>
+    <label for="copyTarget">Copy to</label>
+    <select id="copyTarget"></select>
+    <div class="dlg-actions">
+      <button type="submit" class="btn">Copy</button>
+      <button type="button" class="ghost-btn" id="copyCancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="ourday-notify.js"></script>
+<script src="ourday.js"></script>
+</body>
+</html>

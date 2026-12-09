@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Time — Word Workshop</title>
+<link rel="stylesheet" href="word.css">
+<script src="symbols.js"></script>
+<script src="symbols-extra.js"></script>
+<script src="word-banks.js"></script>
+<script src="word.js"></script>
+</head>
+<body>
+
+<header class="site-head"></header>
+
+<main>
+  <h1>Story Time</h1>
+  <p class="hero-tagline">A short story, read aloud word by word. Tap the story any
+    time to hear it again, then answer the question about it.</p>
+
+  <section class="setup" id="setupBar" aria-labelledby="setupTitle">
+    <p class="setup-title" id="setupTitle">What should we practice?</p>
+    <div class="setup-row">
+      <span class="setup-label" id="gradeLabel">Grade level</span>
+      <div class="setup-row" id="gradeRow" role="group" aria-labelledby="gradeLabel"></div>
+    </div>
+    <div class="setup-row">
+      <span class="setup-label" id="focusLabel">Questions</span>
+      <div class="setup-row" id="focusRow" role="group" aria-labelledby="focusLabel"></div>
+    </div>
+    <p class="setup-note" id="setupNote"></p>
+  </section>
+
+  <section class="game-stage" aria-label="Story Time game">
+    <p class="prompt-line" id="prompt"></p>
+    <div class="visual" id="visual"></div>
+    <div class="problem" id="problem"></div>
+    <div class="choices" id="choices"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="hint-line" id="hint" hidden></p>
+    <div class="stage-actions" id="actions"></div>
+    <div class="progress" id="progress"></div>
+    <p class="progress-label" id="progressLabel"></p>
+  </section>
+</main>
+
+<footer class="site-foot"></footer>
+
+<script>
+  'use strict';
+
+  let game = null;
+  const recent = [];
+
+  renderSetup({
+    game: 'story',
+    note: gameNote('story'),
+    onChange: () => { if (game) game.refresh(); }
+  });
+
+  game = initGame({
+    id: 'story',
+    page: 'story.html',
+    prompt: (q) => q.question,
+    promptSpeak: (q) => q.question,
+    make: () => {
+      const play = readPlay();
+      const q = makeStoryQuestion(play.focus.story, {
+        names: recent.slice(-4),
+        sets: [],
+        objs: []
+      });
+      recent.push(q.answerSpeak);
+      while (recent.length > 4) recent.shift();
+      return q;
+    },
+    /* The passage lives above the question: a tappable block that
+       reads itself aloud with karaoke highlighting. */
+    render: (q, box) => {
+      if (q.icons && q.icons.length) {
+        const row = document.createElement('div');
+        row.className = 'sym-row';
+        for (const id of q.icons) {
+          const card = document.createElement('span');
+          card.className = 'sym-card';
+          card.innerHTML = symSvg(id);
+          row.appendChild(card);
+        }
+        box.appendChild(row);
+      }
+
+      const p = document.createElement('p');
+      p.className = 'passage';
+      box.appendChild(p);
+
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tap-read passage-read';
+      b.title = 'Tap to hear the story again';
+      const ico = document.createElement('span');
+      ico.className = 'tr-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = '\uD83D\uDD0A';
+      const t = document.createElement('span');
+      t.className = 'tr-text';
+      t.textContent = q.passage;
+      b.append(ico, t);
+      p.appendChild(b);
+
+      /* Read the story aloud as soon as it appears (the student can
+         tap to hear it again any time). Guarded so a fast tap on
+         the next question never reads a stale passage. */
+      window.setTimeout(() => {
+        if (game && game.problem === q && !game.busy) speakInto(t, q.passage);
+      }, 350);
+    },
+    choices: (q) => q.choices,
+    hintFor: (q) => q.hint,
+    yesFor: (q) => 'Yes \u2014 ' + (q.answerSpeak || '') + '.'
+  });
+</script>
+</body>
+</html>

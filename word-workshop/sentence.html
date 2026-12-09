@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence Sense — Word Workshop</title>
+<link rel="stylesheet" href="word.css">
+<script src="symbols.js"></script>
+<script src="symbols-extra.js"></script>
+<script src="word-banks.js"></script>
+<script src="word.js"></script>
+</head>
+<body>
+
+<header class="site-head"></header>
+
+<main>
+  <h1>Sentence Sense</h1>
+  <p class="hero-tagline">Hear the whole sentence, then tap the word or mark that
+    is out of place. Every word you tap is read back to you first.</p>
+
+  <section class="setup" id="setupBar" aria-labelledby="setupTitle">
+    <p class="setup-title" id="setupTitle">What should we practice?</p>
+    <div class="setup-row">
+      <span class="setup-label" id="gradeLabel">Grade level</span>
+      <div class="setup-row" id="gradeRow" role="group" aria-labelledby="gradeLabel"></div>
+    </div>
+    <div class="setup-row">
+      <span class="setup-label" id="focusLabel">Rules</span>
+      <div class="setup-row" id="focusRow" role="group" aria-labelledby="focusLabel"></div>
+    </div>
+    <p class="setup-note" id="setupNote"></p>
+  </section>
+
+  <section class="game-stage" aria-label="Sentence Sense game">
+    <p class="prompt-line" id="prompt"></p>
+    <div class="visual" id="visual"></div>
+    <div class="problem" id="problem"></div>
+    <div class="choices" id="choices"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="hint-line" id="hint" hidden></p>
+    <div class="stage-actions" id="actions"></div>
+    <div class="progress" id="progress"></div>
+    <p class="progress-label" id="progressLabel"></p>
+  </section>
+</main>
+
+<footer class="site-foot"></footer>
+
+<script>
+  'use strict';
+
+  let game = null;
+  const recent = [];
+
+  /* The choices ARE the sentence — style them as word chips. */
+  document.getElementById('choices').classList.add('sentence-choices');
+
+  renderSetup({
+    game: 'sentence',
+    note: gameNote('sentence'),
+    onChange: () => { if (game) game.refresh(); }
+  });
+
+  game = initGame({
+    id: 'sentence',
+    page: 'sentence.html',
+    prompt: () => 'Tap the word or mark that is out of place.',
+    make: () => {
+      const play = readPlay();
+      const q = makeSentenceQuestion(play.focus.sentence,
+        gradeTier(play.grade), recent.slice(-5));
+      recent.push(joinTokens(q.words));
+      while (recent.length > 5) recent.shift();
+      return q;
+    },
+    /* Above the chips: the whole sentence, tappable to hear it
+       read aloud with karaoke word highlighting. */
+    render: (q, box) => {
+      const p = document.createElement('p');
+      p.className = 'passage';
+      box.appendChild(p);
+
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tap-read passage-read';
+      b.title = 'Tap to hear the sentence again';
+      const ico = document.createElement('span');
+      ico.className = 'tr-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = '\uD83D\uDD0A';
+      const t = document.createElement('span');
+      t.className = 'tr-text';
+      t.textContent = joinTokens(q.words);
+      b.append(ico, t);
+      p.appendChild(b);
+
+      window.setTimeout(() => {
+        if (game && game.problem === q && !game.busy) speakInto(t, t.textContent);
+      }, 350);
+    },
+    /* Each chip speaks ITSELF — the mistake included — so the
+       student hears exactly what they tapped before the judge. */
+    choices: (q) => q.words.map((w, i) => ({
+      text: w,
+      cls: /^[.,!?;:'\u201D\u2019]$/.test(w) ? 'punct' : '',
+      speak: w,
+      correct: i === q.answerIdx
+    })),
+    hintFor: (q) => q.hint,
+    yesFor: (q) => 'Yes \u2014 it should be \u201C' + q.answerSpeak + '.\u201D'
+  });
+</script>
+</body>
+</html>

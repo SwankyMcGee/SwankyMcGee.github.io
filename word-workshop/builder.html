@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Builder — Word Workshop</title>
+<link rel="stylesheet" href="word.css">
+<script src="symbols.js"></script>
+<script src="symbols-extra.js"></script>
+<script src="word-banks.js"></script>
+<script src="word.js"></script>
+</head>
+<body>
+
+<header class="site-head"></header>
+
+<main>
+  <h1>Word Builder</h1>
+  <p class="hero-tagline">Hear the clue, then drag (or tap) the letter tiles into
+    the slots. When the word is complete it is read aloud before it is checked.</p>
+
+  <section class="setup" id="setupBar" aria-labelledby="setupTitle">
+    <p class="setup-title" id="setupTitle">What should we practice?</p>
+    <div class="setup-row">
+      <span class="setup-label" id="gradeLabel">Grade level</span>
+      <div class="setup-row" id="gradeRow" role="group" aria-labelledby="gradeLabel"></div>
+    </div>
+    <div class="setup-row">
+      <span class="setup-label" id="focusLabel">Spelling patterns</span>
+      <div class="setup-row" id="focusRow" role="group" aria-labelledby="focusLabel"></div>
+    </div>
+    <p class="setup-note" id="setupNote"></p>
+  </section>
+
+  <section class="game-stage" aria-label="Word Builder game">
+    <p class="prompt-line" id="prompt"></p>
+    <div class="visual" id="visual"></div>
+    <div class="problem" id="problem"></div>
+    <div class="choices" id="choices"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="hint-line" id="hint" hidden></p>
+    <div class="stage-actions" id="actions"></div>
+    <div class="progress" id="progress"></div>
+    <p class="progress-label" id="progressLabel"></p>
+  </section>
+</main>
+
+<footer class="site-foot"></footer>
+
+<script>
+  'use strict';
+
+  let game = null;
+  const recent = [];
+
+  renderSetup({
+    game: 'builder',
+    note: gameNote('builder'),
+    onChange: () => { if (game) game.refresh(); }
+  });
+
+  /* ---------- Board state (rebuilt for every question) ---------- */
+  let board = null;      // { q, slots:[letter|null], rack:[{ch,el,used}] }
+  let selected = null;   // a tapped tile waiting for its slot
+  let drag = null;       // the tile being pointer-dragged
+  let lastDragEnd = 0;
+
+  function afterDrag() { return Date.now() - lastDragEnd < 300; }
+
+  /* ---------- Drawing ---------- */
+
+  function buildBoard(q) {
+    const box = document.getElementById('visual');
+    box.textContent = '';
+    selected = null;
+    checking = false;      /* a fresh question clears any pending check */
+
+    const slots = [];
+    const rack = [];
+    for (let i = 0; i < q.word.length; i++) slots.push(null);
+    if (q.sym) {
+      const card = document.createElement('span');
+      card.className = 'sym-card';
+      card.innerHTML = symSvg(q.sym);
+      box.appendChild(card);
+    }
+
+    /* The clue is tappable: it reads itself with karaoke words. */
+    const clueRow = document.createElement('p');
+    clueRow.className = 'passage';
+    const clueBtn = document.createElement('button');
+    clueBtn.type = 'button';
+    clueBtn.className = 'tap-read';
+    clueBtn.title = 'Tap to hear the clue again';
+    const ico = document.createElement('span');
+    ico.className = 'tr-ico';
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = '\uD83D\uDD0A';
+    const clueText = document.createElement('span');
+    clueText.className = 'tr-text';
+    clueText.textContent = q.clue;
+    clueBtn.append(ico, clueText);
+    clueBtn.addEventListener('click', () => {
+      if (game && game.busy) return;
+      speakInto(clueText, q.clue);
+    });
+    clueRow.appendChild(clueBtn);
+    box.appendChild(clueRow);
+
+    const slotRow = document.createElement('div');
+    slotRow.className = 'slots';
+    for (let i = 0; i < q.word.length; i++) {
+      const s = document.createElement('button');
+      s.type = 'button';
+      s.className = 'slot';
+      s.dataset.index = String(i);
+      s.setAttribute('aria-label', 'Slot ' + (i + 1) + ' of ' + q.word.length);
+      s.addEventListener('click', () => onSlotTap(i));
+      slotRow.appendChild(s);
+      slots[i] = null;
+    }
+    box.appendChild(slotRow);
+
+    const rackRow = document.createElement('div');
+    rackRow.className = 'tile-rack';
+    rackRow.setAttribute('aria-label', 'Letter tiles');
+    for (const ch of q.tiles) {
+      const t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'tile';
+      t.textContent = ch;
+      t.setAttribute('aria-label', 'Letter ' + ch.toUpperCase());
+      t.addEventListener('pointerdown', (e) => startDrag(e, t, ch));
+      t.addEventListener('click', () => onTileTap(t, ch));
+      rackRow.appendChild(t);
+      rack.push({ ch: ch, el: t, used: false, home: rackRow });
+    }
+    box.appendChild(rackRow);
+
+    board = { q: q, slots: slots, rack: rack, slotRow: slotRow, rackRow: rackRow };
+  }
+
+  function paintSlots() {
+    if (!board) return;
+    const kids = board.slotRow.children;
+    for (let i = 0; i < kids.length; i++) {
+      const t = board.slots[i];
+      kids[i].textContent = t ? t.ch : '';
+      kids[i].classList.toggle('filled', !!t);
+    }
+  }
+
+  function paintRack() {
+    if (!board) return;
+    for (const t of board.rack) t.el.classList.toggle('used', t.used);
+  }
+
+  /* ---------- Placing tiles ----------
+     board.slots[i] holds the TILE occupying it (or null), so a
+     swap always returns exactly the right tile to the rack. */
+
+  function place(slotIdx, tile) {
+    if (!board || !game || game.busy || game.solved) return false;
+    if (tile.used) return false;
+    const occupant = board.slots[slotIdx];
+    if (occupant === tile) return false;
+    if (occupant) occupant.used = false;   /* swapped back to the rack */
+    board.slots[slotIdx] = tile;
+    tile.used = true;
+    paintSlots();
+    paintRack();
+    clearSelected();
+    maybeCheck();
+    return true;
+  }
+
+  function removeFromSlot(slotIdx) {
+    if (!board || !game || game.busy || game.solved) return;
+    const t = board.slots[slotIdx];
+    if (!t) return;
+    t.used = false;
+    board.slots[slotIdx] = null;
+    paintSlots();
+    paintRack();
+  }
+
+  function clearSelected() {
+    selected = null;
+    if (!board) return;
+    for (const t of board.rack) t.el.classList.remove('selected');
+  }
+
+  function onTileTap(tile, ch) {
+    if (afterDrag() || !board || !game || game.busy || game.solved) return;
+    if (tile.used) return;
+    if (selected === tile) { clearSelected(); return; }
+    clearSelected();
+    selected = tile;
+    tile.classList.add('selected');
+    /* Tapping the tile reads its letter — always readable. */
+    speak('Letter ' + ch.toUpperCase() + '.', {});
+  }
+
+  function onSlotTap(idx) {
+    if (afterDrag() || !board || !game || game.busy || game.solved) return;
+    if (selected) {
+      const tile = board.rack.find((t) => t.el === selected);
+      if (tile && place(idx, tile)) return;
+    }
+    if (board.slots[idx]) removeFromSlot(idx);
+  }
+
+  /* ---------- Pointer drag (with tap fallback) ---------- */
+
+  function under(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el || !el.closest) return null;
+    return el.closest('.slot');
+  }
+
+  function startDrag(e, el, ch) {
+    if (!board || !game || game.busy || game.solved) return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    if (e.pointerId === undefined) return;
+    lastDragEnd = 0;
+    if (el.classList.contains('used')) return;
+    drag = {
+      el: el, ch: ch, pid: e.pointerId,
+      startX: e.clientX, startY: e.clientY,
+      moved: false, ghost: null, over: null
+    };
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* fine */ }
+    el.addEventListener('pointermove', moveDrag);
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', cancelDrag);
+  }
+
+  function moveDrag(e) {
+    if (!drag) return;
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 5) return;
+      drag.moved = true;
+      document.body.classList.add('dragging-active');
+      const g = document.createElement('div');
+      g.className = 'drag-ghost tile ghost-tile';
+      g.textContent = drag.ch;
+      document.body.appendChild(g);
+      drag.ghost = g;
+      drag.el.classList.add('drag-src');
+    }
+    drag.ghost.style.left = e.clientX + 'px';
+    drag.ghost.style.top = e.clientY + 'px';
+    const hit = under(e.clientX, e.clientY);
+    if (drag.over && drag.over !== hit) drag.over.classList.remove('drop-ok');
+    if (hit) hit.classList.add('drop-ok');
+    drag.over = hit;
+  }
+
+  function cleanupDrag() {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    d.el.removeEventListener('pointermove', moveDrag);
+    d.el.removeEventListener('pointerup', endDrag);
+    d.el.removeEventListener('pointercancel', cancelDrag);
+    if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+    if (d.over) d.over.classList.remove('drop-ok');
+    d.el.classList.remove('drag-src');
+    document.body.classList.remove('dragging-active');
+  }
+
+  function endDrag(e) {
+    const d = drag;
+    cleanupDrag();
+    if (!d || !d.moved) return;          // a tap: the click handler takes it
+    lastDragEnd = Date.now();
+    const hit = under(e.clientX, e.clientY);
+    if (hit) {
+      const idx = Number(hit.dataset.index);
+      const tile = board.rack.find((t) => t.el === d.el);
+      if (tile) place(idx, tile);
+    }
+  }
+
+  function cancelDrag() {
+    const d = drag;
+    cleanupDrag();
+    if (d && d.moved) lastDragEnd = Date.now();
+  }
+
+  /* ---------- Checking: read the word FIRST, then judge ---------- */
+
+  let checking = false;
+
+  function allFilled() {
+    return board && board.slots.every((t) => t != null);
+  }
+
+  function builtWord() {
+    return board.slots.map((t) => t.ch).join('');
+  }
+
+  function maybeCheck() {
+    if (checking || !board || !game || game.busy || game.solved) return;
+    if (!allFilled()) return;
+    checking = true;
+    const built = builtWord();
+    const q = board.q;
+    /* THE sequence: the word the student built is spoken first,
+       and only after it finishes does the game judge it. */
+    game.choose(built, () => {
+      checking = false;
+      if (built === q.word) game.correct();
+      else {
+        /* Gentle miss: the letters go back for another try. */
+        resetRack();
+        game.wrong();
+      }
+    });
+  }
+
+  function resetRack() {
+    if (!board) return;
+    for (let i = 0; i < board.slots.length; i++) board.slots[i] = null;
+    for (const t of board.rack) t.used = false;
+    paintSlots();
+    paintRack();
+    clearSelected();
+  }
+
+  /* ---------- Page hooks ---------- */
+
+  game = initGame({
+    id: 'builder',
+    page: 'builder.html',
+    prompt: () => 'Build the word in the clue.',
+    make: () => {
+      const play = readPlay();
+      const q = makeBuildWord(play.focus.builder, gradeTier(play.grade),
+        recent.slice(-6));
+      recent.push(q.word);
+      while (recent.length > 6) recent.shift();
+      return q;
+    },
+    render: (q) => { buildBoard(q); },
+    hintFor: (q) => q.hint,
+    yesFor: (q) => 'Yes \u2014 ' + q.word + '!',
+    onCorrect: () => { checking = false; },
+    /* After two misses the answer is shown kindly: the letters
+       settle into their slots so the student can see and hear it. */
+    onReveal: (q) => {
+      checking = false;
+      if (!board) return;
+      for (const t of board.rack) t.used = false;
+      for (let i = 0; i < q.word.length; i++) {
+        const want = q.word[i];
+        const tile = board.rack.find((t) => !t.used && t.ch === want);
+        if (tile) { tile.used = true; board.slots[i] = tile; }
+      }
+      paintSlots();
+      paintRack();
+      clearSelected();
+    }
+  });
+</script>
+</body>
+</html>

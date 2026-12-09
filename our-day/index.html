@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Day — The Learning Toolshed</title>
+<link rel="icon" href="data:,">
+<script>
+/* Apply the shared palette before first paint (no flash). */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('workCycleTimer.settings.v1') || '{}');
+    document.documentElement.dataset.theme = s.theme || 'calm';
+  } catch (e) { document.documentElement.dataset.theme = 'calm'; }
+})();
+</script>
+<link rel="stylesheet" href="https://swankymcgee.github.io/toolshed-common/css/toolshed-common.css">
+<link rel="stylesheet" href="ourday.css">
+<script src="https://swankymcgee.github.io/toolshed-common/js/toolshed-common.js"></script>
+</head>
+<body data-page="today">
+
+<header class="site-head"></header>
+
+<main class="wrap">
+
+  <div class="day-head">
+    <h1 id="dayDate">Today</h1>
+    <span class="day-pill" id="dayPill">School day</span>
+  </div>
+
+  <!-- Gentle transition reminder: fades in, never flashes or buzzes. -->
+  <div class="reminder-banner" id="reminderBanner" role="status" aria-live="polite" hidden>
+    <span class="banner-band" id="bannerBand" aria-hidden="true"></span>
+    <p class="banner-text" id="bannerText"></p>
+    <button type="button" class="banner-x" id="bannerX" aria-label="Dismiss reminder">&times;</button>
+  </div>
+
+  <div class="now-next">
+    <section class="now-card" id="nowCard" data-mode="before" aria-label="Right now">
+      <p class="now-kicker" id="nowKicker">Now</p>
+      <h2 class="now-subject" id="nowSubject">&hellip;</h2>
+      <p class="now-where" id="nowWhere"></p>
+      <p class="now-range" id="nowRange"></p>
+      <p class="now-left" id="nowLeft"></p>
+      <div class="now-progress" aria-hidden="true"><span class="now-fill" id="nowFill"></span></div>
+      <p class="now-note" id="nowNote"></p>
+      <p class="now-cta" id="nowCta"></p>
+    </section>
+
+    <section class="next-card" id="nextCard" hidden aria-label="Next up">
+      <p class="next-kicker">Next</p>
+      <p class="next-line">
+        <span class="color-chip" id="nextChip" aria-hidden="true"></span>
+        <strong id="nextSubject"></strong>
+        <span id="nextTime"></span>
+      </p>
+      <p class="next-where" id="nextWhere"></p>
+    </section>
+  </div>
+
+  <div class="list-row">
+    <section class="list-card" aria-label="Today's schedule">
+      <div class="list-head">
+        <h2>Today&rsquo;s schedule</h2>
+        <span class="list-count" id="listCount"></span>
+      </div>
+      <ul class="block-list" id="blockList"></ul>
+    </section>
+
+    <!-- Smooth clock: the marker slides down the school day in real time. -->
+    <aside class="day-track" aria-label="Where you are in the day">
+      <div class="track-head">Through the day</div>
+      <div class="track-rail" id="dayTrack">
+        <span class="track-marker" id="trackMarker" aria-hidden="true">
+          <span class="track-dot"></span>
+          <span class="track-line"></span>
+          <span class="track-clock" id="trackClock"></span>
+        </span>
+      </div>
+      <div class="track-foot">
+        <span id="trackStart"></span>
+        <span id="trackEnd"></span>
+      </div>
+    </aside>
+  </div>
+
+  <noscript>
+    <p class="hint">Our Day needs JavaScript for the live clock and check-offs.</p>
+  </noscript>
+
+</main>
+
+<footer class="site-foot"></footer>
+
+<script src="ourday-notify.js"></script>
+<script src="ourday.js"></script>
+</body>
+</html>

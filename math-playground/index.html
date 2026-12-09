@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Playground — The Learning Toolshed</title>
+<meta name="description" content="Calm math activities for autistic learners — pick a grade, pick what to practice, and work at your own pace. No timers, nothing to lose — the score only counts successes.">
+<meta property="og:title" content="Math Playground — The Learning Toolshed">
+<meta property="og:description" content="Calm math activities for autistic learners — pick a grade, pick what to practice, and work at your own pace. No timers, nothing to lose — the score only counts successes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Learning Toolshed">
+<meta property="og:url" content="https://thelearningtoolshed.com/math-playground/">
+<link rel="canonical" href="https://thelearningtoolshed.com/math-playground/">
+<link rel="stylesheet" href="math.css">
+<script src="math.js"></script>
+</head>
+<body class="home">
+
+<header class="site-head"></header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <!-- The Toolshed shed, one AI-generated WebP per palette.
+           math.css paints it from --hero-img so it swaps with the
+           theme; the tinted disc behind stays pure CSS. -->
+    </div>
+    <div class="hero-copy">
+      <p class="hero-kicker">The Learning Toolshed</p>
+      <h1>Math Playground</h1>
+      <p class="hero-tagline">Calm math activities for autistic learners — pick a grade, pick what
+        to practice, and work at your own pace. No timers, nothing to lose —
+        the score only counts your successes.</p>
+    </div>
+  </section>
+
+  <section class="setup" id="setupBar" aria-labelledby="setupTitle">
+    <p class="setup-title" id="setupTitle">What should we practice?</p>
+    <div class="setup-row">
+      <span class="setup-label" id="gradeLabel">Grade level</span>
+      <div class="setup-row" id="gradeRow" role="group" aria-labelledby="gradeLabel"></div>
+    </div>
+    <div class="setup-row">
+      <span class="setup-label" id="opLabel">Math operations</span>
+      <div class="setup-row" id="opRow" role="group" aria-labelledby="opLabel"></div>
+    </div>
+    <p class="setup-note" id="setupNote"></p>
+  </section>
+
+  <h2 class="section-h">Pick a game</h2>
+
+  <a class="continue-strip" id="continueCard" href="#" hidden>
+    <span class="cs-emoji" aria-hidden="true">&#9654;</span>
+    <span class="cs-text"><strong id="continueName">Continue</strong>
+      — pick up where you left off.</span>
+    <span class="gc-go">Resume &rarr;</span>
+  </a>
+
+  <div class="game-grid">
+    <a class="game-card" href="counters.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="24" y1="10" x2="24" y2="38" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="6" y1="24" x2="42" y2="24" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="15" cy="17" r="4" fill="var(--accent)"/>
+        <circle cx="33" cy="17" r="4" fill="var(--accent2)"/>
+        <circle cx="15" cy="31" r="4" fill="var(--accent2)"/>
+        <circle cx="33" cy="31" r="4" fill="var(--accent)"/>
+      </svg>
+      <h3>Counters</h3>
+      <p>Push counters into ten-frames to add and take away. You can move every piece yourself.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+
+    <a class="game-card" href="number-line.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <line x1="5" y1="34" x2="43" y2="34" stroke="var(--dim)" stroke-width="3" stroke-linecap="round"/>
+        <g stroke="var(--dim)" stroke-width="2">
+          <line x1="10" y1="30" x2="10" y2="38"/>
+          <line x1="24" y1="30" x2="24" y2="38"/>
+          <line x1="38" y1="30" x2="38" y2="38"/>
+        </g>
+        <path d="M10 26 Q17 8 24 26" fill="none" stroke="var(--accent2)"
+              stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+        <circle cx="10" cy="34" r="5" fill="var(--accent)"/>
+      </svg>
+      <h3>Number Line</h3>
+      <p>Watch a hopper jump along the line, then choose where it lands.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+
+    <a class="game-card" href="facts.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="7" y="8" width="34" height="32" rx="6" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="24" y="31" text-anchor="middle" font-size="16" font-weight="800"
+              fill="var(--text)" font-family="Segoe UI, Arial, sans-serif">7+5</text>
+      </svg>
+      <h3>Facts</h3>
+      <p>One fact at a time with three big choices. Hint button whenever you want it.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+
+    <a class="game-card" href="story.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="12" y1="17" x2="36" y2="17" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="12" y1="24" x2="30" y2="24" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="12" y1="31" x2="25" y2="31" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <h3>Story Problems</h3>
+      <p>Short picture stories with a bar model to show what is happening.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+  </div>
+
+  <p class="setup-note" style="margin-top:1.2rem">
+    Every activity uses the same grade and operation choices above, and the same
+    color palettes as the rest of The Learning Toolshed.
+  </p>
+
+</main>
+
+<footer class="site-foot"></footer>
+
+<script>
+  /* Home never records itself as "last" — games do that. */
+  const GAME_NAMES = {
+    'counters.html': 'Counters',
+    'number-line.html': 'Number Line',
+    'facts.html': 'Facts',
+    'story.html': 'Story Problems'
+  };
+
+  renderSetup();
+
+  /* Jump back into the last game played, if there is one. */
+  const last = readPlay().last;
+  if (last && GAME_NAMES[last]) {
+    const card = document.getElementById('continueCard');
+    card.hidden = false;
+    card.href = last;
+    document.getElementById('continueName').textContent =
+      'Continue: ' + GAME_NAMES[last];
+  }
+</script>
+</body>
+</html>

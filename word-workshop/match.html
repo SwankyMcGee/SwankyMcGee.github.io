@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Match — Word Workshop</title>
+<link rel="stylesheet" href="word.css">
+<script src="symbols.js"></script>
+<script src="symbols-extra.js"></script>
+<script src="word-banks.js"></script>
+<script src="word.js"></script>
+</head>
+<body>
+
+<header class="site-head"></header>
+
+<main>
+  <h1>Word Match</h1>
+  <p class="hero-tagline">Hear a definition, then tap the picture that matches.
+    Tap the definition any time to hear it again — every word lights up as it is read.</p>
+
+  <section class="setup" id="setupBar" aria-labelledby="setupTitle">
+    <p class="setup-title" id="setupTitle">What should we practice?</p>
+    <div class="setup-row">
+      <span class="setup-label" id="gradeLabel">Grade level</span>
+      <div class="setup-row" id="gradeRow" role="group" aria-labelledby="gradeLabel"></div>
+    </div>
+    <div class="setup-row">
+      <span class="setup-label" id="focusLabel">Word groups</span>
+      <div class="setup-row" id="focusRow" role="group" aria-labelledby="focusLabel"></div>
+    </div>
+    <p class="setup-note" id="setupNote"></p>
+  </section>
+
+  <section class="game-stage" aria-label="Word Match game">
+    <p class="prompt-line" id="prompt"></p>
+    <div class="visual" id="visual"></div>
+    <div class="problem" id="problem"></div>
+    <div class="choices" id="choices"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="hint-line" id="hint" hidden></p>
+    <div class="stage-actions" id="actions"></div>
+    <div class="progress" id="progress"></div>
+    <p class="progress-label" id="progressLabel"></p>
+  </section>
+</main>
+
+<footer class="site-foot"></footer>
+
+<script>
+  'use strict';
+
+  let game = null;
+  const recent = [];
+
+  renderSetup({
+    game: 'match',
+    note: gameNote('match'),
+    onChange: () => { if (game) game.refresh(); }
+  });
+
+  game = initGame({
+    id: 'match',
+    page: 'match.html',
+    prompt: () => 'Which picture matches?',
+    make: () => {
+      const play = readPlay();
+      const q = makeMatchQuestion(gradeTier(play.grade),
+        play.focus.match, recent.slice(-6));
+      recent.push(q.answerSpeak);
+      while (recent.length > 6) recent.shift();
+      return q;
+    },
+    /* The definition itself is tappable: tap-to-read with karaoke
+       highlighting, exactly like every other readable line. */
+    render: (q, box) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tap-read def-read';
+      b.title = 'Tap to hear the definition again';
+      const ico = document.createElement('span');
+      ico.className = 'tr-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = '\uD83D\uDD0A';
+      const t = document.createElement('span');
+      t.className = 'tr-text';
+      t.textContent = q.def;
+      b.append(ico, t);
+      b.addEventListener('click', () => speakInto(t, q.def));
+      box.appendChild(b);
+    },
+    /* Three symbol cards. Tapping one speaks its WORD first; only
+       after the word is read does the runner judge it. */
+    choiceClass: 'sym-choice',
+    choices: (q) => q.choices.map((c) => ({
+      html: '<span class="sym-card">' + symSvg(c.s) +
+            '<span class="sym-label">' + c.w + '</span></span>',
+      speak: c.w,
+      correct: c.correct
+    })),
+    hintFor: (q) => q.hint,
+    yesFor: (q) => 'Yes \u2014 ' + q.answerSpeak + '!'
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Workshop — The Learning Toolshed</title>
+<meta name="description" content="Calm word activities for autistic learners — every word is read aloud as you tap it, with picture symbols to match. Pick a grade and practice at your own pace.">
+<meta property="og:title" content="Word Workshop — The Learning Toolshed">
+<meta property="og:description" content="Calm word activities for autistic learners — every word is read aloud as you tap it, with picture symbols to match. Pick a grade and practice at your own pace.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Learning Toolshed">
+<meta property="og:url" content="https://thelearningtoolshed.com/word-workshop/">
+<link rel="canonical" href="https://thelearningtoolshed.com/word-workshop/">
+<link rel="stylesheet" href="word.css">
+<script src="symbols.js"></script>
+<script src="symbols-extra.js"></script>
+<script src="word-banks.js"></script>
+<script src="word.js"></script>
+</head>
+<body class="home">
+
+<header class="site-head"></header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <!-- The Toolshed shed, one AI-generated WebP per palette.
+           word.css paints it from --hero-img so it swaps with the
+           theme; the tinted disc behind stays pure CSS. -->
+    </div>
+    <div class="hero-copy">
+      <p class="hero-kicker">The Learning Toolshed</p>
+      <h1>Word Workshop</h1>
+      <p class="hero-tagline">Calm word activities for autistic learners — every word is read
+        aloud as you tap it, with picture symbols to match. Pick a grade, pick what
+        to practice, and work at your own pace. No timers, nothing to lose.</p>
+    </div>
+  </section>
+
+  <section class="setup" id="setupBar" aria-labelledby="setupTitle">
+    <p class="setup-title" id="setupTitle">What should we practice?</p>
+    <div class="setup-row">
+      <span class="setup-label" id="gradeLabel">Grade level</span>
+      <div class="setup-row" id="gradeRow" role="group" aria-labelledby="gradeLabel"></div>
+    </div>
+    <p class="setup-note" id="setupNote"></p>
+  </section>
+
+  <h2 class="section-h">Pick a game</h2>
+
+  <a class="continue-strip" id="continueCard" href="#" hidden>
+    <span class="cs-emoji" aria-hidden="true">&#9654;</span>
+    <span class="cs-text"><strong id="continueName">Continue</strong>
+      — pick up where you left off.</span>
+    <span class="gc-go">Resume &rarr;</span>
+  </a>
+
+  <div class="game-grid">
+    <a class="game-card" href="match.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="5" y="9" width="17" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <path d="M13.5 16 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8" fill="var(--accent)"/>
+        <path d="M9 33 h9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="26" y="9" width="17" height="30" rx="4" fill="none" stroke="var(--accent2)" stroke-width="3"/>
+        <path d="M34.5 15 l5 5 -5 5 -5 -5 Z" fill="var(--accent2)"/>
+        <path d="M30 33 h9" stroke="var(--accent2)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h3>Word Match</h3>
+      <p>Hear a definition, then tap the picture that matches. Symbols light up word by word.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+
+    <a class="game-card" href="story.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="8" width="36" height="32" rx="5" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="12" y1="17" x2="36" y2="17" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="12" y1="24" x2="30" y2="24" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="12" y1="31" x2="25" y2="31" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M32 40 q6 -6 12 0" fill="none" stroke="var(--accent2)" stroke-width="3"/>
+      </svg>
+      <h3>Story Time</h3>
+      <p>Read a short story out loud together, then answer who, where, why or what happened first.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+
+    <a class="game-card" href="sentence.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="5" y="14" width="10" height="14" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <rect x="18" y="14" width="10" height="14" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <rect x="31" y="14" width="12" height="14" rx="3" fill="none" stroke="var(--accent2)" stroke-width="3"/>
+        <path d="M9 36 h30" stroke="var(--dim)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M34 34 l4 4 8 -10" fill="none" stroke="var(--accent2)" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <h3>Sentence Sense</h3>
+      <p>Listen to a sentence, then tap the word or mark that is out of place.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+
+    <a class="game-card" href="builder.html">
+      <svg class="gc-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="5" y="16" width="12" height="16" rx="3" fill="var(--accent)"/>
+        <rect x="18" y="16" width="12" height="16" rx="3" fill="none" stroke="var(--dim)" stroke-width="3" stroke-dasharray="4 3"/>
+        <rect x="31" y="16" width="12" height="16" rx="3" fill="var(--accent2)"/>
+        <text x="11" y="29" text-anchor="middle" font-size="12" font-weight="800"
+              fill="var(--text)" font-family="Segoe UI, Arial, sans-serif">c</text>
+        <text x="37" y="29" text-anchor="middle" font-size="12" font-weight="800"
+              fill="var(--text)" font-family="Segoe UI, Arial, sans-serif">a</text>
+        <path d="M9 38 h30" stroke="var(--dim)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h3>Word Builder</h3>
+      <p>Drag letter tiles into the slots to build the word in the clue. Tap the clue to hear it.</p>
+      <span class="gc-go">Play &rarr;</span>
+    </a>
+  </div>
+
+  <p class="setup-note" style="margin-top:1.2rem">
+    Every activity uses the same grade and practice choices above, reads each word aloud
+    as you tap it, and shares the color palettes of The Learning Toolshed.
+  </p>
+
+</main>
+
+<footer class="site-foot"></footer>
+
+<script>
+  /* Home never records itself as "last" — games do that. */
+  const GAME_NAMES = {
+    'match.html': 'Word Match',
+    'story.html': 'Story Time',
+    'sentence.html': 'Sentence Sense',
+    'builder.html': 'Word Builder'
+  };
+
+  renderSetup();
+
+  /* Jump back into the last game played, if there is one. */
+  const last = readPlay().last;
+  if (last && GAME_NAMES[last]) {
+    const card = document.getElementById('continueCard');
+    card.hidden = false;
+    card.href = last;
+    document.getElementById('continueName').textContent =
+      'Continue: ' + GAME_NAMES[last];
+  }
+</script>
+</body>
+</html>

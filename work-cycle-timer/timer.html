@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Cycle Timer</title>
+  <link rel="stylesheet" href="https://swankymcgee.github.io/toolshed-common/css/toolshed-common.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://swankymcgee.github.io/toolshed-common/js/toolshed-common.js"></script>
+</head>
+<body data-theme="calm" data-current="work">
+
+  <!-- Background sensory media layer -->
+  <div class="bg-layer" aria-hidden="true">
+    <video id="bgVideo" class="bg-video" muted loop playsinline preload="auto"></video>
+    <canvas id="animCanvas" class="anim-canvas"></canvas>
+  </div>
+  <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-row">
+          <h1 id="appTitle">Work Cycle Timer</h1>
+          <input id="titleInput" class="title-input" type="text" maxlength="60"
+                 size="18" value="Work Cycle Timer" aria-label="Timer title" hidden>
+          <button id="editTitleBtn" class="edit-title-btn" type="button"
+                  title="Edit the timer title" aria-label="Edit the timer title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+            </svg>
+          </button>
+        </div>
+        <p class="tagline">Work &rarr; Earn &rarr; Work &hellip;</p>
+      </div>
+      <div class="header-tools">
+        <div class="media-controls" role="group" aria-label="Music controls">
+          <select id="trackSelect" class="track-select" aria-label="Choose a track" title="Pick a track">
+            <option value="">None</option>
+          </select>
+          <button id="prevTrackBtn" class="tool-btn" type="button"
+                  title="Hold for 1 second for the previous track" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M6 6h2v12H6zm3.5 6L18 18V6z"/>
+            </svg>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+          <button id="playPauseBtn" class="tool-btn" type="button"
+                  title="Hold for 1 second to play" aria-label="Play music">
+            <svg id="playIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="display:none">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+          <button id="nextTrackBtn" class="tool-btn" type="button"
+                  title="Hold for 1 second for the next track" aria-label="Next track">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+          <label class="media-vol" title="Music volume">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            <input type="range" id="mediaVol" min="0" max="100" step="5" aria-label="Music volume">
+          </label>
+        </div>
+        <div class="header-controls" role="group" aria-label="Tool controls">
+          <button id="soundBtn" class="hold-btn sound-btn" type="button"
+                  title="Hold for 1 second to turn the chime off"
+                  aria-label="Chime on — hold 1 second to turn it off">
+            <span class="hold-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+            </span>
+            <span class="hold-label">Chime: on</span>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+          <button id="fsBtn" class="hold-btn fs-btn" type="button"
+                  title="Hold for 1 second to fill the screen"
+                  aria-label="Fullscreen — hold 1 second to fill the screen">
+            <span class="hold-icon" aria-hidden="true">
+              <svg id="fsEnterIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/>
+              </svg>
+              <svg id="fsExitIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none">
+                <path d="M4 4h5v5H4V4zm11 0h5v5h-5V4zM4 15h5v5H4v-5zm11 0h5v5h-5v-5z"/>
+              </svg>
+            </span>
+            <span class="hold-label">Fullscreen</span>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+          <button id="gearBtn" class="hold-btn settings-btn" type="button"
+                  title="Hold for 3 seconds to open settings"
+                  aria-label="Settings — hold 3 seconds">
+            <span class="hold-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.07-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.05.24.26.42.49.42h4c.24 0 .45-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.22.08.48 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5z"/>
+              </svg>
+            </span>
+            <span class="hold-label">Settings</span>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+          <button id="homeBtn" class="hold-btn home-btn" type="button"
+                  title="Hold for 1 second to go to The Learning Toolshed home"
+                  aria-label="Home — hold 1 second for The Learning Toolshed home">
+            <span class="hold-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 3.2 2.6 11.5V21h6.6v-6.2h5.6V21h6.6v-9.5z"/>
+              </svg>
+            </span>
+            <span class="hold-label">Home</span>
+            <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+    <section class="timers" aria-label="Cycle timers">
+
+      <div class="timer-card is-active" data-mode="work">
+        <div class="timer-name">Work</div>
+        <div class="cycle-badge" id="cycleBadge" hidden>
+          <span class="cycle-pips" id="cyclePips" aria-hidden="true"></span>
+          <span id="cycleText">Cycle 1 of 3</span>
+        </div>
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="dial-track" cx="50" cy="50" r="46"></circle>
+            <path class="dial-wedge" d=""></path>
+            <circle class="dial-rim" cx="50" cy="50" r="46"></circle>
+          </svg>
+          <div class="dial-center">
+            <div class="time-display">10:00</div>
+          </div>
+        </div>
+        <div class="timer-status">Ready</div>
+        <div class="timer-total">of 10:00</div>
+      </div>
+
+      <div class="timer-card" data-mode="earn">
+        <div class="timer-name">Earn</div>
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="dial-track" cx="50" cy="50" r="46"></circle>
+            <path class="dial-wedge" d=""></path>
+            <circle class="dial-rim" cx="50" cy="50" r="46"></circle>
+          </svg>
+          <div class="dial-center">
+            <div class="time-display">5:00</div>
+          </div>
+        </div>
+        <div class="timer-status">Waiting</div>
+        <div class="timer-total">of 5:00</div>
+      </div>
+
+    </section>
+
+    <div class="controls">
+      <button id="resetBtn" class="ghost-btn" type="button" title="Hold for 1 second">Reset
+        <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span></button>
+      <button id="mainBtn" class="main-btn" type="button" title="Hold for 1 second"><span id="mainLabel">Start Work</span>
+        <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span></button>
+      <button id="skipBtn" class="ghost-btn" type="button" title="Hold for 1 second">Skip &rarr;
+        <span class="hold-track" aria-hidden="true"><span class="hold-fill"></span></span></button>
+    </div>
+
+    <p id="cycleLine" class="cycle-line">Work 10:00 &middot; Earn 5:00 &middot; Next up: Earn</p>
+
+  </div>
+
+  <!-- Settings (hold the gear for 3 seconds to open) -->
+  <div id="settingsModal" class="modal-backdrop" hidden>
+    <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <nav class="settings-side" role="tablist" aria-label="Settings groups">
+        <button class="side-btn active" type="button" role="tab" aria-selected="true" data-tab="timers">Timers</button>
+        <button class="side-btn" type="button" role="tab" aria-selected="false" data-tab="alerts">Alerts</button>
+        <button class="side-btn" type="button" role="tab" aria-selected="false" data-tab="display">Display</button>
+        <button class="side-btn" type="button" role="tab" aria-selected="false" data-tab="media">Media</button>
+        <button class="side-btn" type="button" role="tab" aria-selected="false" data-tab="ideas">Ideas</button>
+      </nav>
+
+      <div class="settings-main">
+      <div class="settings-head">
+        <div class="head-row">
+          <h2 id="settingsTitle">Settings</h2>
+          <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">&#10005;</button>
+        </div>
+      </div>
+
+      <div class="settings-body">
+
+        <div class="tab-panel active" data-tab="timers" role="tabpanel">
+        <section>
+          <h3>Cycle lengths</h3>
+          <div class="row">
+            <label for="workMin">Work length</label>
+            <span class="time-inputs">
+              <input type="number" id="workMin" min="0" max="180" step="1"> min
+              <input type="number" id="workSec" min="0" max="59" step="1"> sec
+            </span>
+          </div>
+          <div class="row">
+            <label for="earnMin">Earn length</label>
+            <span class="time-inputs">
+              <input type="number" id="earnMin" min="0" max="180" step="1"> min
+              <input type="number" id="earnSec" min="0" max="59" step="1"> sec
+            </span>
+          </div>
+          <p class="hint">Default is 10 minutes work / 5 minutes earn. Changes apply right away when the timer is not running.</p>
+        </section>
+
+        <section>
+          <h3>Work cycles per earn</h3>
+          <div class="row">
+            <label for="cyclesVal">Work cycles before Earn</label>
+            <span class="stepper" role="group" aria-label="Work cycles before Earn">
+              <button type="button" class="step-btn" id="cyclesDown"
+                      aria-label="One fewer work cycle">&minus;</button>
+              <output id="cyclesVal" class="step-val" aria-live="polite">1</output>
+              <button type="button" class="step-btn" id="cyclesUp"
+                      aria-label="One more work cycle">+</button>
+              <span id="cyclesNote" class="step-note">work, earn, work, earn&hellip;</span>
+            </span>
+          </div>
+          <p class="hint">How many work cycles must finish before the Earn cycle starts. The count
+            restarts after each Earn, when you change this setting, and when you press Reset;
+            Skip advances to the next cycle in the sequence.</p>
+        </section>
+
+        <section>
+          <h3>When time is up</h3>
+          <div class="row">
+            <label for="endBehavior">Then</label>
+            <select id="endBehavior">
+              <option value="pause">Pause &mdash; wait for Start (default)</option>
+              <option value="auto">Switch to the other timer automatically</option>
+              <option value="auto10">Switch automatically after 10 seconds</option>
+            </select>
+          </div>
+        </section>
+
+        <section>
+          <h3>Transition warnings</h3>
+          <div class="row">
+            <label class="check-label" for="warningsOn">
+              <input type="checkbox" id="warningsOn"> Show gentle warnings before time is up
+            </label>
+          </div>
+          <div class="row checks">
+            <label class="check-label" for="warn120"><input type="checkbox" id="warn120"> 2 minutes left</label>
+            <label class="check-label" for="warn60"><input type="checkbox" id="warn60"> 1 minute left</label>
+            <label class="check-label" for="warn30"><input type="checkbox" id="warn30"> 30 seconds left</label>
+          </div>
+          <p class="hint">Warnings show a soft banner and, if sound is on, a quiet chime.</p>
+        </section>
+        </div>
+
+        <div class="tab-panel" data-tab="alerts" role="tabpanel" hidden>
+        <section>
+          <h3>Sound</h3>
+          <div class="row">
+            <label class="check-label" for="soundOn"><input type="checkbox" id="soundOn"> Sound alerts</label>
+          </div>
+          <div class="row">
+            <label for="soundType">Sound</label>
+            <select id="soundType">
+              <option value="chime">Soft chime</option>
+              <option value="bell">Gentle bell</option>
+              <option value="ping">Single ping</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="soundVol">Volume</label>
+            <span class="range-wrap">
+              <input type="range" id="soundVol" min="0" max="100" step="5">
+              <span id="soundVolVal" class="range-val">50%</span>
+              <button id="testSound" class="mini-btn" type="button">Test</button>
+            </span>
+          </div>
+          <p class="hint">Sounds are gentle and optional &mdash; the timer works fully in silence.</p>
+        </section>
+
+        <section>
+          <h3>Screen flash</h3>
+          <div class="row">
+            <label class="check-label" for="flashOn"><input type="checkbox" id="flashOn"> Soft screen pulse when time is up</label>
+          </div>
+          <p class="hint">A slow, gentle pulse &mdash; not a hard blink. Turn off for light sensitivity.</p>
+        </section>
+        </div>
+
+        <div class="tab-panel" data-tab="display" role="tabpanel" hidden>
+        <section>
+          <h3>Display</h3>
+          <div class="row">
+            <label class="check-label" for="largeText"><input type="checkbox" id="largeText"> Large text / big display</label>
+          </div>
+          <div class="row">
+            <span class="field-label" id="themeLbl">Color theme</span>
+            <p class="hint">Click a palette — it applies right away and is saved
+              with your settings. The little squares show the page background,
+              card, text and the two dial colors.</p>
+          </div>
+          <div id="themeList" class="theme-list" role="group" aria-labelledby="themeLbl"></div>
+          <div class="row">
+            <label for="layout">Timer layout</label>
+            <select id="layout">
+              <option value="side">Side by side (default)</option>
+              <option value="single">One timer at a time</option>
+            </select>
+          </div>
+        </section>
+        </div>
+
+        <div class="tab-panel" data-tab="media" role="tabpanel" hidden>
+        <section>
+          <h3>Sensory animation (built in)</h3>
+          <div class="row">
+            <label for="animSelect">Animation</label>
+            <select id="animSelect">
+              <option value="none">None</option>
+              <option value="bubbles">Floating bubbles</option>
+              <option value="glow">Drifting soft glow</option>
+              <option value="waves">Slow waves</option>
+              <option value="rain">Gentle rain</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="animReact">Animation reactivity</label>
+            <select id="animReact">
+              <option value="off">Off &mdash; plain drifting</option>
+              <option value="gentle">Gentle (default)</option>
+              <option value="noticeable">Noticeable &mdash; livelier</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="animOpacity">Animation opacity</label>
+            <span class="range-wrap">
+              <input type="range" id="animOpacity" min="0" max="100" step="5">
+              <span id="animOpacityVal" class="range-val">50%</span>
+            </span>
+          </div>
+          <p class="hint">Calming animations built into the app &mdash; no video files needed. They run
+            softly behind the timers and work together with background music. Reactivity adds gentle
+            physics: bubbles bump into each other and sometimes pop, waves swell, sharpen and crash
+            into drifting foam &mdash; <b>Off</b> keeps them drifting plainly.</p>
+        </section>
+
+        <section>
+          <h3>Background media</h3>
+          <div class="row">
+            <label for="videoSelect">Sensory video</label>
+            <select id="videoSelect"><option value="">None</option></select>
+          </div>
+          <div class="row">
+            <label for="videoOpacity">Video opacity</label>
+            <span class="range-wrap">
+              <input type="range" id="videoOpacity" min="0" max="60" step="5">
+              <span id="videoOpacityVal" class="range-val">25%</span>
+            </span>
+          </div>
+          <div class="row">
+            <label for="videoFile">Add video (this session)</label>
+            <input type="file" id="videoFile" accept="video/*" multiple>
+          </div>
+          <div class="row">
+            <label for="musicSelect">Background music</label>
+            <select id="musicSelect"><option value="">None</option></select>
+          </div>
+          <div class="row">
+            <label for="musicVol">Music volume</label>
+            <span class="range-wrap">
+              <input type="range" id="musicVol" min="0" max="100" step="5">
+              <span id="musicVolVal" class="range-val">30%</span>
+            </span>
+          </div>
+          <p class="hint">Videos last until the page is closed. Music you add is remembered — see the
+            playlist below. To ship tracks with the app, drop files into the <b>media</b> folder and
+            list them in <b>media/playlist.js</b> (see README).</p>
+        </section>
+
+        <section>
+          <h3>Music playlist</h3>
+          <div class="row">
+            <label for="musicFile">Add music files</label>
+            <input type="file" id="musicFile" accept="audio/*" multiple>
+          </div>
+          <div class="row pl-actions">
+            <button id="plShuffle" class="ghost-btn" type="button">Shuffle</button>
+            <button id="plRepeat" class="ghost-btn" type="button">Repeat: Off</button>
+            <button id="plRestore" class="ghost-btn" type="button">Restore removed</button>
+          </div>
+          <div id="playlist" class="pl-list" role="list" aria-label="Music playlist"></div>
+          <p class="hint">Every track — built-in and added — plays in this order. Drag the dotted
+            handle to reorder (or focus it and press &uarr; / &darr;), click a name to jump to it,
+            and use <b>&times;</b> to remove a track. Removed built-ins come back with
+            <b>Restore removed</b>. Order, repeat mode and added files are saved with the rest of
+            your settings.</p>
+        </section>
+        </div>
+
+        <div class="tab-panel" data-tab="ideas" role="tabpanel" hidden>
+        <section>
+          <h3>The Ideas Engine</h3>
+          <div class="row">
+            <label for="suggestBtn">Idea box</label>
+            <button id="suggestBtn" class="save-btn" type="button">Open The Ideas Engine</button>
+          </div>
+          <p id="suggestHint" class="hint"></p>
+        </section>
+        </div>
+
+      </div>
+      <div class="settings-foot">
+        <button id="doneSettings" class="save-btn" type="button">Done</button>
+        <button id="resetSettings" class="ghost-btn" type="button">Reset all settings to defaults</button>
+        <button id="suggestTab" class="ghost-btn foot-link" type="button">Suggest a feature</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter egg: hidden Windows logo — click the title 5 times to reveal -->
+  <button id="winLogo" class="win-logo" type="button" aria-label="Windows logo">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path fill="#f25022" d="M7 21 Q27 13 47 17 L47 48 Q27 45 7 53 Z"/>
+      <path fill="#7fba00" d="M53 17 Q74 13 93 8 L93 40 Q74 44 53 48 Z"/>
+      <path fill="#00a4ef" d="M7 57 Q27 54 47 57 L47 88 Q27 86 7 93 Z"/>
+      <path fill="#ffb900" d="M53 57 Q74 61 93 64 L93 96 Q74 92 53 88 Z"/>
+    </svg>
+  </button>
+
+  <!-- Easter egg scene: cute Windows XP "Bliss" hills -->
+  <div id="xpScene" class="xp-scene" hidden>
+    <div class="xp-sky"></div>
+    <div class="xp-cloud xp-cloud-1"></div>
+    <div class="xp-cloud xp-cloud-2"></div>
+    <div class="xp-cloud xp-cloud-3"></div>
+    <div class="xp-hill xp-hill-back"></div>
+    <div class="xp-hill xp-hill-front"></div>
+    <p class="xp-hint">Click anywhere to go back</p>
+  </div>
+
+  <audio id="bgMusic" preload="none"></audio>
+
+  <script src="media/playlist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
