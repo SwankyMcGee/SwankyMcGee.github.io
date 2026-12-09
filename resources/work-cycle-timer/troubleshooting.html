@@ -2,133 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-<link rel="icon" href="../../favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<title>Troubleshooting — The Learning Toolshed</title>
-<meta name="description" content="Find your symptom, try the fix. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:title" content="Troubleshooting — The Learning Toolshed">
-<meta property="og:description" content="Find your symptom, try the fix. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Learning Toolshed">
-<meta property="og:url" content="https://thelearningtoolshed.com/resources/work-cycle-timer/troubleshooting.html">
-<link rel="canonical" href="https://thelearningtoolshed.com/resources/work-cycle-timer/troubleshooting.html">
-<link rel="stylesheet" href="../../toolshed-common/css/toolshed-common.css">
-<link rel="stylesheet" href="../../site.css">
-<script src="../../toolshed-common/js/toolshed-common.js"></script>
-<script src="../../site.js"></script>
+<script src="/toolshed-common/js/shell.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/shell.css">
+<title>Moved — The Learning Toolshed</title>
+<link rel="canonical" href="https://thelearningtoolshed.com/help/work-cycle-timer.html#fix">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/help/work-cycle-timer.html#fix">
+<script>location.replace('/help/work-cycle-timer.html#fix');</script>
 </head>
-<body>
-
-<header class="site-head">
-  <a class="brand" href="../../index.html">The Learning Toolshed</a>
-  <nav class="site-nav" aria-label="Site pages">
-    <a href="../../index.html">Home</a>
-    <a href="../../tools.html">Tools</a>
-    <a href="../../resources.html" aria-current="location">Resources</a>
-  </nav>
-</header>
-<div class="subbar">
-  <nav class="site-nav" aria-label="Resource pages">
-    <a href="../../resources.html">All resources</a>
-    <a href="quick-start.html">Quick start</a>
-    <a href="user-guide.html">User guide</a>
-    <a href="settings-ref.html">Settings</a>
-    <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
-    <a href="scenarios.html">Scenarios</a>
-    <a href="glossary.html">Glossary</a>
-  </nav>
-</div>
-
-<main>
-  <h1>Troubleshooting</h1>
-  <p class="meta">Find your symptom, try the fix · App state: November 2026</p>
-
-  <div class="qa">
-    <h3>I tapped a button and nothing happened</h3>
-    <p><strong>Hold, don't tap.</strong> Main and music buttons need a continuous
-      <strong>1-second</strong> hold, the gear <strong>3 seconds</strong> — keep it pressed until
-      the thin bar fills; release early and nothing fires. Mouse, touch, or hold
-      <strong>Enter</strong>/<strong>Space</strong> all work. Deliberate: accidental brushes by
-      students can't trigger anything.</p>
-  </div>
-
-  <div class="qa">
-    <h3>No sound when a warning or time's up arrives</h3>
-    <p>Check in Settings (hold the gear 3 seconds): <span class="lbl">Alerts</span> →
-      <span class="lbl">Sound alerts</span> on and <span class="lbl">Volume</span> not at 0 (press
-      <span class="lbl">Test</span>); for warnings also <span class="lbl">Timers</span> →
-      <span class="lbl">Show gentle warnings before time is up</span> on with your warning ticked.
-      And check the device's own volume/mute.</p>
-  </div>
-
-  <div class="qa">
-    <h3>My settings aren't remembered</h3>
-    <p>Settings are stored in that browser, on that machine only. A different computer, browser or
-      private window starts from defaults; clearing browsing data wipes them. Set it up once per
-      machine you plan to use.</p>
-  </div>
-
-  <div class="qa">
-    <h3>The background video disappeared after a refresh</h3>
-    <p>Expected — picked videos last until the page closes. Re-pick in Settings →
-      <span class="lbl">Media</span> → <span class="lbl">Sensory video</span>. Added
-      <em>music</em> is different: it's remembered in the playlist.</p>
-  </div>
-
-  <div class="qa">
-    <h3>Music I added is missing after a refresh</h3>
-    <p>Meant to come back with your settings — but if the browser blocks storage (e.g. a local
-      file copy), just add them again with <span class="lbl">Add music files</span>. The five
-      built-ins are always under <span class="lbl">Restore removed</span>.</p>
-  </div>
-
-  <div class="qa">
-    <h3>A cycle shorter than 10 seconds won't save</h3>
-    <p>The minimum is <strong>10 seconds</strong> — shorter values quietly snap back. Use 0 min
-      10 sec as the smallest.</p>
-  </div>
-
-  <div class="qa">
-    <h3>How do I fully reset?</h3>
-    <p>Two different resets: main screen <span class="lbl">Reset</span> (hold 1 s) only restarts
-      the <em>current cycle</em> and zeroes the work-cycle count;
-      Settings → <span class="lbl">Reset all settings to defaults</span> restores every setting
-      (it asks first; a custom title is kept).</p>
-  </div>
-
-  <div class="qa">
-    <h3>The sound feels too loud or too quiet</h3>
-    <p>Two separate volumes: <strong>alerts</strong> — Settings → <span class="lbl">Alerts</span> →
-      <span class="lbl">Volume</span> (default 50%; <span class="lbl">Single ping</span> is the
-      quietest sound); <strong>music</strong> — the header slider or
-      <span class="lbl">Media</span> → <span class="lbl">Music volume</span> (same setting, default
-      30%). For silence: <span class="lbl">Sound alerts</span> off + music volume 0 — the timer is
-      designed to work fully silently (see the <a href="scenarios.html">silent-classroom
-      scenario</a>).</p>
-  </div>
-
-  <div class="qa">
-    <h3>The Ideas Engine button doesn't open anything</h3>
-    <p><span class="lbl">Open The Ideas Engine</span> opens the idea page in a <strong>new tab</strong>
-      and needs internet — check pop-ups aren't blocked and that you're online. The timer itself
-      never needs the network.</p>
-  </div>
-
-  <div class="qa">
-    <h3>Something seems wrong and it's not on this list</h3>
-    <p>Use <a href="../../ideas.html">The Ideas Engine</a> — or tell whoever
-      looks after the app what you did and what you saw (which browser). Every response is read.</p>
-  </div>
-</main>
-
-<footer class="site-foot">
-  <p class="foot-phrase">Staff resources for <a href="../../index.html">The Learning Toolshed</a></p>
-  <p class="foot-meta"><a href="../../index.html">Home</a> &#183; App state: November 2026</p>
-</footer>
-
+<body class="ts-page">
+<main class="help"><p>This page moved to <a href="/help/work-cycle-timer.html#fix">/help/work-cycle-timer.html#fix</a>.</p></main>
 </body>
 </html>
-

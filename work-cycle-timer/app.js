@@ -344,7 +344,7 @@ function flash() {
    Slow, gentle canvas animations behind the timers so the
    app is calming out of the box — no video files needed.  */
 
-let animPalette = ['#4d84a6', '#628f5d', '#4d84a6'];
+let animPalette = ['#457695', '#628f5d', '#457695'];
 let animBubbles = [];
 let animRain = [];
 let animSplash = [];
@@ -424,9 +424,9 @@ function shiftColor(hex, dh, ds, dl) {
 function readAnimPalette() {
   const cs = getComputedStyle(document.body);
   const bases = [
-    cs.getPropertyValue('--work').trim() || '#4d84a6',
+    cs.getPropertyValue('--work').trim() || '#457695',
     cs.getPropertyValue('--earn').trim() || '#628f5d',
-    cs.getPropertyValue('--accent').trim() || '#4d84a6'
+    cs.getPropertyValue('--accent').trim() || '#457695'
   ];
   const shifts = [
     [14, 5, 11], [-18, -7, 13],
@@ -1053,11 +1053,11 @@ document.querySelectorAll('.side-btn').forEach((b) => {
    The button switches itself on when this is a real URL. The page
    opens in a new tab — that one step needs internet; the app itself
    never does. */
-const SUGGEST_URL = 'https://swankymcgee.github.io/ideas.html';
+const SUGGEST_URL = '/ideas.html';
 /* The Learning Toolshed home hub — the home for every tool. The
    header's 🏠 button holds for 1 second and navigates here.
    Needs internet only when pressed. */
-const HOME_URL = 'https://swankymcgee.github.io/';
+const HOME_URL = '/';
 
 (function setupSuggest() {
   const btn = $('suggestBtn');

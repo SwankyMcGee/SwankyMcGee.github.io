@@ -3,7 +3,7 @@
    projects: site, morning-work, math-playground, work-cycle-timer.
 
    Import once per page (before first paint):
-     <script src="https://swankymcgee.github.io/toolshed-common/js/toolshed-common.js"></script>
+     <script src="/toolshed-common/js/toolshed-common.js"></script>
 
    Or locally during development:
      <script src="/toolshed-common/js/toolshed-common.js"></script>
@@ -49,12 +49,13 @@
    Do NOT edit here — edit the CSS and this array together, or use
    the generate-themes.ps1 script to keep them in sync. */
 const THEMES = [
-  { id: 'calm',     name: 'Calm (soft blue & green)',   chips: ['#f2f6f8', '#ffffff', '#33414d', '#4d84a6', '#628f5d'] },
-  { id: 'lavender', name: 'Lavender (soft purple)',     chips: ['#f5f3fb', '#ffffff', '#3d3a52', '#7a6fc0', '#6a9a76'] },
-  { id: 'mint',     name: 'Mint (fresh green)',         chips: ['#eef8f3', '#ffffff', '#2f4640', '#35837e', '#6f9a58'] },
-  { id: 'peach',    name: 'Peach (warm apricot)',       chips: ['#fdf6ef', '#fffdfb', '#4d3f34', '#c26a3c', '#7a9a5a'] },
-  { id: 'rose',     name: 'Rose (soft pink)',           chips: ['#fdf4f6', '#ffffff', '#4f3540', '#c25f7e', '#6f9466'] },
-  { id: 'ocean',    name: 'Ocean (aqua blue)',          chips: ['#eef8fa', '#ffffff', '#2c4750', '#2f87a3', '#5f9a6a'] },
+  { id: 'toolshed', name: 'Toolshed (sky, wood & green)', chips: ['#eaf4fa', '#ffffff', '#2b3745', '#2f6f96', '#4f8a4a'] },
+  { id: 'calm',     name: 'Calm (soft blue & green)',   chips: ['#f2f6f8', '#ffffff', '#33414d', '#457695', '#628f5d'] },
+  { id: 'lavender', name: 'Lavender (soft purple)',     chips: ['#f5f3fb', '#ffffff', '#3d3a52', '#7064bb', '#6a9a76'] },
+  { id: 'mint',     name: 'Mint (fresh green)',         chips: ['#eef8f3', '#ffffff', '#2f4640', '#327c77', '#6f9a58'] },
+  { id: 'peach',    name: 'Peach (warm apricot)',       chips: ['#fdf6ef', '#fffdfb', '#4d3f34', '#ab5d35', '#7a9a5a'] },
+  { id: 'rose',     name: 'Rose (soft pink)',           chips: ['#fdf4f6', '#ffffff', '#4f3540', '#ba4b6e', '#6f9466'] },
+  { id: 'ocean',    name: 'Ocean (aqua blue)',          chips: ['#eef8fa', '#ffffff', '#2c4750', '#2a7a93', '#5f9a6a'] },
   { id: 'low',      name: 'Low contrast (very gentle)', chips: ['#eef1f3', '#f6f8f9', '#5b6570', '#94b4c3', '#a9c5a5'] },
   { id: 'high',     name: 'High contrast',              chips: ['#000000', '#0b0d10', '#ffffff', '#56e0ff', '#b7ff5e'] },
   { id: 'dark',     name: 'Dark (slate)',               chips: ['#151a20', '#1e242b', '#e7edf2', '#6fa9c7', '#8fbf88'] },
@@ -76,7 +77,7 @@ function readTheme() {
       if (s && THEMES.some((t) => t.id === s.theme)) return s.theme;
     }
   } catch (err) { /* storage blocked — fall through */ }
-  return 'calm';
+  return 'toolshed';
 }
 
 function patchSettings(fields) {
@@ -180,6 +181,7 @@ const ICONS = {
   bell: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>',
   expand: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm16 0v6h-6v-2h4v-4z"/></svg>',
   gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.07-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.05.24.26.42.49.42h4c.24 0 .45-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.22.08.48 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5z"/></svg>',
+  person: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zm0 2.1c-3.6 0-8.4 1.8-8.4 5.3V21h16.8v-1.6c0-3.5-4.8-5.3-8.4-5.3z"/></svg>',
   home: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.6 11.5V21h6.6v-6.2h5.6V21h6.6v-9.5z"/></svg>'
 };
 
@@ -250,7 +252,7 @@ function injectHeader(config = {}) {
     showFullscreenBtn = true,
     showSettingsBtn = true,
     showHomeBtn = true,
-    homeUrl = 'https://swankymcgee.github.io/',
+    homeUrl = '/',
     tools = [],
     activeTool = null,
     onSoundToggle = null,
@@ -318,12 +320,14 @@ function injectHeader(config = {}) {
   if (showSettingsBtn && onSettingsOpen) {
     controls.appendChild(makeHoldBtn('settings', 'Settings', 3000, onSettingsOpen, ICONS.gear));
   }
-  if (showHomeBtn) {
+  /* The site bar above every tool already has Home and the path; the tool's own row keeps only its controls. */
+  if (showHomeBtn && !window.ToolshedShell) {
     controls.appendChild(makeHoldBtn('home', 'Home', 1000, () => { window.location.href = homeUrl; }, ICONS.home));
   }
 
   toolsDiv.appendChild(controls);
   head.appendChild(toolsDiv);
+  mountAccount();
 }
 
 /* ---------- Shared footer: panorama + shed wisdom ----------
@@ -407,7 +411,7 @@ function upgradeFooters() {
 
 function injectFooter(config = {}) {
   const {
-    homeUrl = 'https://swankymcgee.github.io/',
+    homeUrl = '/',
     homeText = 'The Learning Toolshed',
     meta = 'App state: November 2026'
   } = config;
@@ -482,7 +486,7 @@ function loadOurDayNotify() {
   try {
     if (location.protocol === 'file:') return;
     const host = location.hostname;
-    if (host !== 'swankymcgee.github.io' &&
+    if (host !== 'thelearningtoolshed.com' && !/\.thelearningtoolshed\.com$/.test(host) &&
         host !== 'localhost' && host !== '127.0.0.1') return;
     if (/^\/our-day(\/|$)/.test(location.pathname)) return;
     if (document.querySelector('script[data-ourday-notify]')) return;
@@ -494,11 +498,24 @@ function loadOurDayNotify() {
   } catch (err) { /* never break the host page */ }
 }
 
+/* ---------- Toolshed account ----------
+   The account (sign-in button, protected pages, settings that follow
+   you) lives in shell.js, which every page loads first. These wrappers
+   keep older callers working. */
+function shell() { return window.ToolshedShell || null; }
+function mountAccount() { /* the shell's top bar carries the account button */ }
+const account = {
+  me(fresh) { return shell() ? shell().me(fresh) : Promise.resolve(null); },
+  loginUrl(ret) { return shell() ? shell().loginUrl(ret) : '/login.html'; },
+  signOut(to) { return shell() ? shell().signOut(to) : Promise.resolve(); },
+  refresh() { return shell() ? shell().me(true) : Promise.resolve(null); }
+};
+
 /* ---------- Export for ES modules / global ---------- */
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { THEMES, STORAGE_KEY, readTheme, patchSettings, writeTheme, motifsOn, syncMotifs, applyTheme, syncPicker, makeHoldable, makeHoldBtn, ICONS, makeFullscreenBtn, injectHeader, injectFooter, upgradeFooters, initCommon };
 } else {
-  window.ToolshedCommon = { THEMES, STORAGE_KEY, readTheme, patchSettings, writeTheme, motifsOn, syncMotifs, applyTheme, syncPicker, makeHoldable, makeHoldBtn, ICONS, makeFullscreenBtn, injectHeader, injectFooter, upgradeFooters, initCommon };
+  window.ToolshedCommon = { THEMES, STORAGE_KEY, readTheme, patchSettings, writeTheme, motifsOn, syncMotifs, applyTheme, syncPicker, makeHoldable, makeHoldBtn, ICONS, makeFullscreenBtn, injectHeader, injectFooter, upgradeFooters, initCommon, account };
   /* Notices on every page that loads this lib (site, WCT, …) — the site
      never calls initCommon, so hook it up here at load time. */
   loadOurDayNotify();

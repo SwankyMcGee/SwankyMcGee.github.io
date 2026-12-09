@@ -1,0 +1,27 @@
+/* "Start the new school year" (rollover.js) */
+.rollover .ro-step { margin: 0 0 1.6rem; }
+.rollover h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.rollover #roYear { font: inherit; font-size: 1.1rem; padding: .45rem .7rem; border-radius: 10px; border: 2px solid #cfd8e0; width: 10rem; display: block; margin: .25rem 0 .6rem; }
+.ro-field span { font-weight: 700; }
+.ro-check { display: flex; align-items: center; gap: .4rem; }
+.ro-rooms { display: grid; gap: 1rem; }
+.ro-room { border: 2px solid #dfe6ec; border-radius: 14px; padding: .7rem .9rem; }
+.ro-room-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.ro-room-head h3 { margin: 0; font-size: 1.05rem; }
+.ro-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .25rem; }
+.ro-row { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(7rem, 1fr) minmax(10rem, 1.3fr); gap: .6rem; align-items: center; padding: .3rem .5rem; border-radius: 10px; }
+.ro-row:nth-child(odd) { background: #f6f8fa; }
+.ro-row.is-moving { background: #e7f1f8; }
+.ro-row.is-leaving { background: #fbecec; }
+.ro-name { font-weight: 700; }
+.ro-grade { color: #4a5a68; font-size: .95rem; }
+.rollover select { font: inherit; padding: .35rem .5rem; border-radius: 10px; border: 2px solid #cfd8e0; background: #fff; max-width: 100%; }
+.ro-review { font-size: 1.05rem; margin: 0 0 .8rem; }
+.ro-actions { display: flex; gap: .6rem; }
+.ro-bar { height: 14px; border-radius: 999px; background: #eef2f5; overflow: hidden; margin-top: .8rem; }
+.ro-bar span { display: block; height: 100%; width: 0; background: var(--ts-action, #2f6f96); transition: width .3s; }
+@media (max-width: 640px) { .ro-row { grid-template-columns: 1fr 1fr; } .ro-row select { grid-column: 1 / -1; } }
+.gaps { display: grid; gap: .4rem; }
+.gap summary { cursor: pointer; }
+.gap ul, .left-list { margin: .3rem 0 0; padding-left: 1.1rem; }
+.left-list { list-style: none; padding: 0; display: grid; gap: .35rem; }

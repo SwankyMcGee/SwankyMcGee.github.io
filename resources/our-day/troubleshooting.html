@@ -2,140 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-<link rel="icon" href="../../favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<title>Troubleshooting — Our Day — The Learning Toolshed</title>
-<meta name="description" content="Our Day — what to try, in order. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:title" content="Troubleshooting — Our Day — The Learning Toolshed">
-<meta property="og:description" content="Our Day — what to try, in order. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Learning Toolshed">
-<meta property="og:url" content="https://thelearningtoolshed.com/resources/our-day/troubleshooting.html">
-<link rel="canonical" href="https://thelearningtoolshed.com/resources/our-day/troubleshooting.html">
-<link rel="stylesheet" href="../../toolshed-common/css/toolshed-common.css">
-<link rel="stylesheet" href="../../site.css">
-<script src="../../toolshed-common/js/toolshed-common.js"></script>
-<script src="../../site.js"></script>
+<script src="/toolshed-common/js/shell.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/shell.css">
+<title>Moved — The Learning Toolshed</title>
+<link rel="canonical" href="https://thelearningtoolshed.com/help/our-day.html#fix">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/help/our-day.html#fix">
+<script>location.replace('/help/our-day.html#fix');</script>
 </head>
-<body>
-
-<header class="site-head">
-  <a class="brand" href="../../index.html">The Learning Toolshed</a>
-  <nav class="site-nav" aria-label="Site pages">
-    <a href="../../index.html">Home</a>
-    <a href="../../tools.html">Tools</a>
-    <a href="../../resources.html" aria-current="location">Resources</a>
-  </nav>
-</header>
-<div class="subbar">
-  <nav class="site-nav" aria-label="Resource pages">
-    <a href="../../resources.html">All resources</a>
-    <a href="quick-start.html">Quick start</a>
-    <a href="guide.html">Guide</a>
-    <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
-  </nav>
-</div>
-
-<main>
-  <h1>Troubleshooting</h1>
-  <p class="meta">Our Day · what to try, in order · App state: November 2026</p>
-
-  <h2>The board says <span class="lbl">No blocks for today &mdash; add the week in Setup.</span></h2>
-  <p>That's an empty schedule, not a fault. Open <span class="lbl">Setup</span> (hold it for one
-    second in the header) and either click <span class="lbl">Load a sample day</span> to see a week
-    working, or click a day column to add your own blocks. Everything saves as you type — there is no
-    Save button.</p>
-  <p>If it says <span class="lbl">This is a day off. Change it in Setup if that&rsquo;s wrong.</span>
-    the day itself is switched off. Turn it back on under that day's column in Setup.</p>
-
-  <h2>I tapped Today or Setup and nothing happened</h2>
-  <p><strong>Hold it.</strong> The nav links are holds — one second for
-    <span class="lbl">Today</span>, <span class="lbl">Setup</span>, <span class="lbl">Chime</span>,
-    <span class="lbl">Fullscreen</span> and <span class="lbl">Home</span>, three seconds for
-    <span class="lbl">Settings</span>. Watch the thin bar fill along the link while you press. A
-    quick tap does nothing on purpose: this board sits in front of a class all day, so a stray tap
-    mustn't navigate away from it.</p>
-  <p class="meta">The right-click menu is also switched off on these pages, deliberately — on some
-    touchscreens a held button is read as a long-press.</p>
-
-  <h2>No reminder appeared</h2>
-  <ol class="steps">
-    <li><strong>Check the lead time.</strong> Setup &rarr; <span class="lbl">Remind me before a block
-      starts</span> must not be <span class="lbl">Off</span>.</li>
-    <li><strong>The Today page has to be open.</strong> Reminders are computed by the page in front
-      of you — there is no server. A closed tab or a sleeping tablet will miss them. Leave Today
-      open on the classroom screen.</li>
-    <li><strong>Check the clock.</strong> Reminders are timed against the device's clock; a machine
-      running late will fire them late or not at all. Fix the date and time, then reload.</li>
-    <li><strong>Look for the notice.</strong> A small notice also slides into the top-right corner of
-      whichever Toolshed page is open — site, timer, Morning Work, Math Playground or Our Day itself
-      — even when Today isn't the tab in front.</li>
-  </ol>
-  <p>Reminders fire once each: which ones have already fired is remembered for the day.</p>
-
-  <h2>The chime doesn't sound</h2>
-  <p>Hold <span class="lbl">Chime: on</span> for one second — the label flips between
-    <span class="lbl">Chime: on</span> and <span class="lbl">Chime: off</span>. Also check the
-    <span class="lbl">Gentle chime with the reminder</span> box in Setup &rarr; Reminders, and the
-    device volume. Sound only ever starts after a tap, never on page load. Even with the chime off,
-    the banner still appears — only the two notes are missing.</p>
-
-  <h2>The times on the board are wrong</h2>
-  <p>The board reads the device clock and the browser's own time zone. If the machine is set to the
-    wrong zone, blocks will look early or late. Fix the device's date, time and time zone, then
-    reload. The block times themselves are set in Setup &rarr; each block
-    (<span class="lbl">Starts</span> / <span class="lbl">Ends</span>) and can be any times you like —
-    they don't have to divide the day evenly.</p>
-
-  <h2>I can't move the schedule to another computer</h2>
-  <p>Use <span class="lbl">Export schedule</span> on Setup — it downloads a small file. Carry it
-    over (email, USB, shared drive) and open <span class="lbl">Import schedule</span> on the other
-    machine. Importing replaces whatever is there, so export first if in doubt. The schedule lives in
-    each browser separately; nothing syncs on its own.</p>
-
-  <h2>Everything vanished after a browser update</h2>
-  <p>Schedules live in this browser's local storage. Clearing site data, a browser reset, a private
-    window, or switching browser/device all start you fresh. The fix is the export you took
-    beforehand: <span class="lbl">Import schedule</span> brings the whole week back, check-offs and
-    settings included.</p>
-
-  <h2>Blocks tick themselves off before the class is ready</h2>
-  <p><span class="lbl">Tick blocks off automatically</span> is turned on. It is off by default so the
-    class checks each block off together; turn it off in Setup &rarr; The board and the &check;
-    circles become manual again.</p>
-
-  <h2>The <span class="lbl">Next</span> card is missing</h2>
-  <p>Turn on <span class="lbl">Show the Next card</span> in Setup &rarr; The board. It also only
-    appears once there is a block coming up — before the first block of the day the
-    <span class="lbl">Now</span> card reads <span class="lbl">Before school</span> with a countdown
-    instead.</p>
-
-  <h2>Settings aren't remembered</h2>
-  <p>The schedule, check-offs and settings are in this browser's local storage on that machine only.
-    They won't follow you across browsers, devices or private windows, and school IT policies that
-    block local storage will stop them entirely — in which case the app still runs, it just forgets
-    between launches. Export regularly.</p>
-
-  <h2>The page looks different from what I expected</h2>
-  <p>Eleven color palettes are shared across the whole Toolshed, and one may have been picked on
-    another tool. Click &#127912; <span class="lbl">Palette</span> and choose
-    <span class="lbl">Calm</span> to return to the default. Only the colors change — the layout and
-    the wording stay the same in every palette.</p>
-
-  <h2>Still stuck?</h2>
-  <p>Work through the <a href="quick-start.html">quick start</a> once from the top — most issues are
-    a hold that was too short, an empty schedule, or a wrong clock. For the full behaviour of every
-    setting, see the <a href="guide.html">guide</a>. If something genuinely looks broken, send it
-    through the <a href="../../ideas.html">Ideas Engine</a>.</p>
-</main>
-
-<footer class="site-foot">
-  <p class="foot-phrase">Staff resources for <a href="../../index.html">The Learning Toolshed</a></p>
-  <p class="foot-meta"><a href="../../index.html">Home</a> &#183; App state: November 2026</p>
-</footer>
-
+<body class="ts-page">
+<main class="help"><p>This page moved to <a href="/help/our-day.html#fix">/help/our-day.html#fix</a>.</p></main>
 </body>
 </html>

@@ -982,3 +982,20 @@ html[data-theme="rose"] body.home::before {
   .lbl { border-color: #999; background: #fff; }
 }
 
+
+/* Signed-in visitors on the public home: the way to My Toolshed */
+.welcome-back { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin: .4rem 0 1rem; padding: .9rem 1.1rem; border-radius: 16px; text-decoration: none; color: var(--text);
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface)); border: 1px solid var(--border); }
+.welcome-back:hover { text-decoration: none; border-color: var(--accent); }
+.welcome-back strong { display: block; font-size: 1.08rem; }
+.welcome-back small { color: var(--dim); }
+.welcome-back .go { font-weight: 700; color: var(--accent); }
+
+/* Policy pages */
+.policy .policy-toc { font-size: .92rem; line-height: 1.9; padding: .7rem .9rem; border-radius: 12px; background: var(--surface-2); margin: .8rem 0 1rem; }
+.policy-table { width: 100%; border-collapse: collapse; font-size: .94rem; margin: .5rem 0 1rem; }
+.policy-table th, .policy-table td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--border); }
+.policy-table thead th { background: var(--surface-2); }
+.policy-table tbody th { width: 11rem; }
+.policy .table-wrap { overflow-x: auto; }

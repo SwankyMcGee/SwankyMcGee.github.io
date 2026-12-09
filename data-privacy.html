@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/toolshed-common/js/shell.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/shell.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Data privacy commitments — The Learning Toolshed</title>
+<meta name="description" content="The Learning Toolshed's student data privacy commitments for schools and districts: NDPA, FERPA, COPPA, state laws, subprocessors, retention and breach notification.">
+<link rel="canonical" href="https://thelearningtoolshed.com/data-privacy.html">
+<link rel="stylesheet" href="toolshed-common/css/toolshed-common.css">
+<link rel="stylesheet" href="site.css">
+<script src="toolshed-common/js/toolshed-common.js"></script>
+<script src="site.js"></script>
+</head>
+<body>
+
+<header class="site-head" data-shell="replace">
+  <a class="brand" href="index.html">The Learning Toolshed</a>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="index.html">Home</a>
+    <a href="tools.html">Tools</a>
+    <a href="/help/">Help</a>
+  </nav>
+</header>
+
+<main class="policy">
+  <h1>Data privacy commitments</h1>
+  <p class="meta">For school and district technology, privacy and legal staff. Effective December 3, 2026.
+    To sign an agreement: <a href="mailto:help@thelearningtoolshed.com">help@thelearningtoolshed.com</a>.</p>
+
+  <h2>Data Privacy Agreements</h2>
+  <p>We sign the Student Data Privacy Consortium’s <strong>National Data Privacy Agreement (NDPA)</strong> and its state versions,
+    including Arizona’s. Email us and we’ll return a signed copy. Where your agreement differs from our terms, your agreement governs.</p>
+
+  <h2>At a glance</h2>
+  <div class="table-wrap"><table class="policy-table">
+    <tbody>
+      <tr><th>Students</th><td>No student accounts or student-entered data. A teacher-made login code opens a student’s own dashboard; it is the only thing a student types, and only the classroom’s team can see or print codes. Student activities keep answers on the device.</td></tr>
+      <tr><th>Student data we hold</th><td>First name and last initial (a full last name is never stored), or initials, and grade; the classroom’s school and school year; for students tracked in the Behavior Log, their schedule, behaviors and definitions, the behavior records the team logs, and — for behaviors set up before December 2026 — which Google Sheet was linked (ID and link, not its title); a hashed and an encrypted copy of a student’s login code. <a href="privacy.html#collect">Full inventory and retention</a>.</td></tr>
+      <tr><th>Behavior records</th><td>Each logged box (1 / 0 / X) and note is stored encrypted with its classroom’s own key, and deleted a year after the day it was logged (sooner if the behavior, student or classroom is deleted). Teams and admins download them as an Excel tracker. A one-time import, run by a teacher until July 31, 2027, reads records from Google Sheets linked before December 2026; those sheets are never changed. Nothing is sent to Google Sheets.</td></tr>
+      <tr><th>Who can access</th><td>The classroom’s team; the school’s admins (read-only, logged); Toolshed support only with a teacher’s or admin’s time-limited permission (read-only, logged).</td></tr>
+      <tr><th>Accounts</th><td>Google sign-in. Only Google Workspace accounts can hold student data; schools can restrict to their own domain.</td></tr>
+      <tr><th>Access logging</th><td>Every view, log, export and removal of a student’s records, visible to the classroom’s teachers and the school’s admins; kept 1 year.</td></tr>
+      <tr><th>Subprocessors</th><td>Cloudflare, Inc. (hosting, database — United States); Google LLC (sign-in; until July 31, 2027, reading sheets linked before December 2026 for the one-time import). No others.</td></tr>
+      <tr><th>Prohibited uses</th><td>No advertising, targeted advertising, sale or rental, profiling, or AI/ML training. No third-party analytics or trackers.</td></tr>
+      <tr><th>Encryption</th><td>TLS in transit (HSTS); AES-256 at rest; behavior records, notes, login codes and Google tokens additionally encrypted (AES-256-GCM) with per-classroom keys under a master key held only by the running server; sessions and invites stored as hashes.</td></tr>
+      <tr><th>Deletion</th><td>Teachers delete students/classrooms immediately; admins can export or delete a student, or delete all of a school’s or district’s data with a certificate. Requests by email completed within 30 days (max 60). Backups age out within 30 days.</td></tr>
+      <tr><th>Retention</th><td>Unused classrooms deleted after 13 months (30 days’ notice); unused accounts after 2 years; behavior records a year after the day they were logged; access and change logs after 1 year.</td></tr>
+      <tr><th>Breach notification</th><td>Affected schools notified within 72 hours of confirmation; individuals as the law requires (e.g. 45 days in Arizona).</td></tr>
+      <tr><th>Security program</th><td>Written information security program and incident-response plan, reviewed at least annually.</td></tr>
+      <tr><th>Data location</th><td>United States.</td></tr>
+      <tr><th>Policy changes</th><td>At least 30 days’ notice on the site and to school administrators before material changes.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Laws we design for</h2>
+  <ul>
+    <li><strong>FERPA</strong> (20 U.S.C. § 1232g; 34 CFR Part 99) — school-official exception, direct control, no redisclosure.</li>
+    <li><strong>COPPA</strong> (16 CFR Part 312) — no collection from children; school-authorized educational use only; written security program and retention policy.</li>
+    <li><strong>Arizona</strong> A.R.S. § 15-1046 and § 18-552; <strong>California</strong> SOPIPA (Bus. &amp; Prof. Code § 22584) and similar state operator laws.</li>
+    <li><strong>IDEA</strong> confidentiality (34 CFR §§ 300.610–300.626) — behavior targets are treated as sensitive.</li>
+  </ul>
+  <p>Read the full <a href="privacy.html">Privacy policy</a> and <a href="terms.html">Terms of use</a>.</p>
+</main>
+
+<footer class="site-foot">
+  <p class="foot-phrase">Staff resources for <a href="index.html">The Learning Toolshed</a></p>
+  <p class="foot-meta"><a href="index.html">Home</a> &#183; <a href="privacy.html">Privacy</a> &#183; <a href="terms.html">Terms</a> &#183; <a href="data-privacy.html">Data privacy</a></p>
+</footer>
+
+</body>
+</html>

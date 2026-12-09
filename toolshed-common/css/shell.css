@@ -1,0 +1,210 @@
+/* ============================================================
+   shell.css — the Toolshed's one top bar, on every page.
+   Uses each page's palette tokens (--bg, --surface, --text,
+   --accent …) with safe fallbacks, so it sits naturally on the hub
+   and on every tool. Everything is prefixed ts- to stay out of the
+   tools' own styles.
+   ============================================================ */
+
+@font-face { font-family: 'Nunito'; font-weight: 200 1000; font-display: swap; src: url('/toolshed-common/fonts/Nunito.woff2') format('woff2'); }
+
+/* Design tokens (docs/superpowers/specs/2026-12-03-front-end-redesign-design.md) */
+:root {
+  --ts-font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ts-ink: #1f3446; --ts-radius: 24px; --ts-radius-sm: 16px;
+  --ts-action: var(--accent, #2f6f96); --ts-action-edge: color-mix(in srgb, var(--ts-action) 70%, #000);
+  --ts-grass: #dcefd9; --ts-grass-2: #c9e5c4; --ts-done: #6fa86a; --ts-todo: #8a5a1e;
+  --tool-timer: #2f6f96; --tool-math: #6a5fb0; --tool-words: #b0506e; --tool-log: #a8693a; --tool-ourday: #4f8a4a; --tool-morning: #b0811e; --tool-classrooms: #b0811e;
+}
+
+.ts-bar {
+  --ts-surface: var(--surface, #fff);
+  --ts-text: var(--text, #2b3745);
+  --ts-dim: var(--text-dim, #5f6b77);
+  --ts-border: var(--border, #d6e4ee);
+  --ts-accent: var(--accent, #2f6f96);
+  --ts-soft: var(--surface-2, #e1eef7);
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; gap: 16px;
+  min-height: 66px; padding: 6px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+  box-sizing: border-box; width: 100vw; max-width: none;
+  margin: 0 calc(50% - 50vw);
+  background: var(--ts-surface);
+  border-bottom: 3px solid color-mix(in srgb, var(--ts-accent2, var(--accent2, #4f8a4a)) 22%, var(--ts-surface));
+  color: var(--ts-text);
+  font: 600 16px/1.3 var(--ts-font);
+  letter-spacing: normal; text-align: left;
+}
+.ts-bar *, .ts-bar *::before, .ts-bar *::after { box-sizing: border-box; }
+.ts-bar a { color: inherit; text-decoration: none; }
+.ts-bar button { font: inherit; color: inherit; }
+
+.ts-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; white-space: nowrap; border-radius: 12px; padding: 2px 6px 2px 2px; color: var(--ts-ink); }
+.ts-shed { display: block; width: 44px; height: auto; flex: none; }
+
+.ts-where { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; flex: 1; min-width: 0; color: var(--ts-dim); font-size: 16px; }
+.ts-where a { padding: 8px 10px; border-radius: 999px; font-weight: 700; color: var(--ts-accent); }
+.ts-where a:hover { background: var(--ts-soft); }
+.ts-where strong { padding: 8px 4px; color: var(--ts-text); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
+.ts-sep { color: var(--ts-dim); }
+
+.ts-help {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ts-soft); color: var(--ts-accent) !important; font-weight: 900; font-size: 20px;
+}
+.ts-help:hover { filter: brightness(.96); }
+.ts-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.ts-pop-wrap { position: relative; }
+.ts-icon-btn, .ts-signin {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px;
+  border-radius: 999px; border: 2px solid var(--ts-border); background: var(--ts-surface);
+  cursor: pointer; white-space: nowrap; color: var(--ts-text);
+}
+.ts-icon-btn:hover, .ts-signin:hover { background: var(--ts-soft); }
+.ts-bar .ts-signin { padding: 6px 20px; background: var(--ts-accent); border: 0; border-bottom: 4px solid var(--ts-action-edge); color: #fff; font-weight: 800; }
+.ts-signin:hover { background: var(--ts-accent); filter: brightness(1.06); }
+.ts-avatar {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: #f6eadc; color: #7a4a22; font-weight: 800; font-size: 15px;
+}
+.ts-account-wait { display: inline-block; width: 42px; height: 42px; }
+
+.ts-bar a:focus-visible, .ts-bar button:focus-visible, .ts-skip:focus-visible, .ts-toast button:focus-visible {
+  outline: 3px solid var(--ts-accent, #457695); outline-offset: 2px;
+}
+
+/* Popovers */
+.ts-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 950;
+  min-width: 250px; max-width: min(340px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto;
+  padding: 8px; border-radius: 16px; border: 1px solid var(--ts-border);
+  background: var(--ts-surface); color: var(--ts-text);
+  box-shadow: 0 14px 40px rgba(20, 30, 40, .18);
+}
+.ts-pop[hidden] { display: none; }
+.ts-pop-title { margin: 4px 8px 8px; font-weight: 700; }
+.ts-pop-note { margin: 8px; font-size: 13px; color: var(--ts-dim); }
+.ts-theme {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 2px solid transparent;
+  border-radius: 12px; background: none; cursor: pointer; text-align: left;
+}
+.ts-theme:hover { background: var(--ts-soft); }
+.ts-theme[aria-pressed="true"] { border-color: var(--ts-accent); background: var(--ts-soft); }
+.ts-chips { display: inline-flex; flex: none; }
+.ts-chips i { display: block; width: 18px; height: 26px; border: 1px solid rgba(0,0,0,.12); margin-left: -1px; }
+.ts-chips i:first-child { border-radius: 6px 0 0 6px; }
+.ts-chips i:last-child { border-radius: 0 6px 6px 0; }
+.ts-theme-name { display: flex; flex-direction: column; font-weight: 600; }
+.ts-theme-name small { font-weight: 400; font-size: 13px; color: var(--ts-dim); }
+
+.ts-menu a, .ts-signout {
+  display: block; width: 100%; padding: 11px 12px; border-radius: 10px; border: 0; background: none; text-align: left; cursor: pointer;
+}
+.ts-menu a:hover, .ts-signout:hover { background: var(--ts-soft); }
+.ts-signout { border-top: 1px solid var(--ts-border); border-radius: 0 0 10px 10px; margin-top: 4px; color: var(--ts-dim); }
+.ts-signout-all { border-top: 0; margin-top: 0; font-size: 13px; }
+.ts-colors { border-top: 1px solid var(--ts-border); margin-top: 4px; }
+.ts-colors summary { padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+.ts-colors summary:hover { background: var(--ts-soft); }
+.ts-colors[open] summary { font-weight: 800; }
+.ts-who { display: flex; flex-direction: column; gap: 2px; margin: 4px 12px 8px; overflow-wrap: anywhere; }
+.ts-who span { font-size: 13px; color: var(--ts-dim); }
+
+/* Tool cards (tools page) */
+.ts-lock, .ts-open-badge { display: inline-flex; align-items: center; gap: .35em; width: fit-content; margin-top: .6rem; padding: .25rem .7rem;
+  border-radius: 999px; font-size: .85rem; font-weight: 600; background: var(--surface-2, #e9eff3); color: var(--text, #33414d); }
+.ts-open-badge { background: color-mix(in srgb, var(--accent2, #628f5d) 18%, transparent); }
+.ts-card-wrap { position: relative; display: grid; }
+.ts-card-wrap > .card { padding-right: 3rem; }
+.ts-star { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: transparent;
+  color: var(--text-dim, #62727f); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.ts-star:hover { background: var(--surface-2, #e9eff3); }
+.ts-star[aria-pressed="true"] { color: var(--accent, #457695); }
+.ts-star:focus-visible { outline: 3px solid var(--accent, #457695); outline-offset: 1px; }
+
+/* Policy-change notice under the bar */
+.ts-policy { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--surface-2, #e9eff3); color: var(--text, #33414d); border-bottom: 1px solid var(--border, #d5dfe6); text-align: center; }
+.ts-policy a { color: inherit; font-weight: 650; }
+.ts-policy-x { border: 0; background: none; font-size: 20px; line-height: 1; padding: 2px 8px; cursor: pointer; color: inherit; }
+
+/* Privacy links on pages whose footer has none */
+.ts-legal { text-align: center; font: 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: .6rem 0 1rem; color: var(--text-dim, #62727f); }
+.ts-legal a { color: inherit; }
+
+/* Skip link + toast */
+.ts-skip { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 10px; background: var(--surface, #fff); color: var(--text, #33414d); }
+.ts-skip:focus { top: 8px; }
+.ts-toast {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 990;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px);
+  padding: 10px 10px 10px 16px; border-radius: 14px; border: 1px solid var(--border, #d5dfe6);
+  background: var(--surface, #fff); color: var(--text, #33414d); box-shadow: 0 10px 30px rgba(20, 30, 40, .18);
+  font: 500 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.ts-toast-act { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--accent, #457695); color: var(--surface, #fff); font: inherit; font-weight: 650; cursor: pointer; }
+.ts-toast-x { border: 0; background: none; font-size: 22px; line-height: 1; padding: 4px 8px; cursor: pointer; color: inherit; }
+
+/* Phones and narrow windows: the path wraps to its own line under the shed */
+@media (max-width: 860px) {
+  .ts-bar { flex-wrap: wrap; gap: 6px 10px; }
+  .ts-btn-label { display: none; }
+  .ts-me { padding: 4px; }
+  .ts-where { order: 10; flex-basis: 100%; font-size: 15px; }
+  .ts-where strong { max-width: 60vw; }
+}
+@media (max-width: 430px) { .ts-brand span { font-size: 16px; } .ts-signin span { display: none; } .ts-shed { width: 38px; } }
+
+/* ---------- Shared pieces for redesigned pages ---------- */
+.ts-page { font: 400 18px/1.55 var(--ts-font); color: var(--text, #2b3745); background: var(--bg, #eaf4fa); }
+.ts-page h1, .ts-page h2, .ts-page h3 { font-family: var(--ts-font); font-weight: 900; color: var(--ts-ink); line-height: 1.15; }
+.ts-btn, .ts-btn--quiet, .ts-btn--soft {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; font: 800 17px/1.2 var(--ts-font); text-decoration: none; cursor: pointer;
+}
+.ts-btn { background: var(--ts-action); color: #fff; border: 0; border-bottom: 4px solid var(--ts-action-edge); }
+.ts-btn--quiet { background: var(--surface, #fff); color: var(--ts-action); border: 2px solid var(--ts-action); border-bottom-width: 4px; }
+.ts-btn--soft { min-height: 44px; padding: 0 18px; background: var(--surface-2, #e1eef7); color: var(--ts-action); border: 0; font-size: 16px; }
+.ts-btn:hover, .ts-btn--quiet:hover, .ts-btn--soft:hover { filter: brightness(1.05); }
+.ts-btn:active, .ts-btn--quiet:active { transform: translateY(2px); border-bottom-width: 2px; }
+.ts-btn:focus-visible, .ts-btn--quiet:focus-visible, .ts-btn--soft:focus-visible { outline: 3px solid var(--ts-action); outline-offset: 3px; }
+.ts-box { background: var(--surface, #fff); border-radius: var(--ts-radius); padding: 18px 20px 20px; box-shadow: 0 2px 0 color-mix(in srgb, var(--border, #d6e4ee) 80%, transparent); }
+.ts-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2, #e1eef7); font-size: 15px; font-weight: 700; }
+.ts-hint { font-size: 15px; color: var(--text-dim, #5f6b77); }
+
+@media (prefers-reduced-motion: reduce) { .ts-btn:active, .ts-btn--quiet:active { transform: none; } }
+@media print { .ts-bar, .ts-skip, .ts-toast { display: none !important; } }
+
+/* Fullscreen classroom screens hide the bar */
+html.ts-bar-off .ts-bar, :fullscreen .ts-bar { display: none; }
+
+/* ---------- Tool bars under the shell ----------
+   Each tool keeps its own row (its name, its pages and the hold
+   buttons) beneath the Toolshed bar. The shell already carries the
+   site name and the palette, so the tool row drops its copies. */
+html.ts-shell { overflow-x: clip; }
+html.ts-shell header.site-head .brand-sub,
+html.ts-shell header.app-header .brand-sub { display: none; }
+html.ts-shell header.site-head .theme-wrap,
+html.ts-shell header.site-head > .theme-btn { display: none; }
+html.ts-shell { scroll-padding-top: 84px; }
+
+/* Private test site (staging) */
+.ts-labnote { background: #fff4d6; color: #5a4300; border-bottom: 1px solid #ecd9a0; font-size: .85rem; text-align: center; padding: 6px 12px; }
+
+/* "What's this?" — a closed explanation beside a part of a page */
+.ts-whats { margin: 0 0 .7rem; font-size: .95rem; }
+.ts-whats summary { cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; color: var(--ts-accent); font-weight: 700; list-style: none; }
+.ts-whats summary::-webkit-details-marker { display: none; }
+.ts-whats summary::before { content: '?'; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; background: var(--ts-soft); font-size: .85em; }
+.ts-whats[open] summary { margin-bottom: .35rem; }
+.ts-whats p { margin: 0; padding: .55rem .75rem; border-radius: 12px; background: var(--ts-soft); line-height: 1.5; max-width: 42em; }
+
+/* Free edition (GitHub Pages copy): show what's free, hide what needs an account */
+[data-free-only] { display: none !important; }
+html.ts-free [data-free-only] { display: revert !important; }
+html.ts-free [data-account-only] { display: none !important; }
+.front-free-note { margin: 1rem 0 0; font-size: 1.02rem; max-width: 34em; }
+.ts-free-policy { background: var(--ts-soft, #e1eef7); border-radius: 14px; padding: .9rem 1.1rem; margin: 0 0 1.5rem; }
+.ts-free-policy p { margin: 0; }
+.ts-free-login { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; text-align: center; }

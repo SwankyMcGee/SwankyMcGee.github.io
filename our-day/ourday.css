@@ -683,3 +683,16 @@ body[data-page="today"] {
   .track-seg { transition: none; }
   .now-subject.enc-fade { animation: none; }
 }
+
+/* ---------- Classroom mode ---------- */
+.room-note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem;
+  margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 14px;
+  background: var(--ts-grass, #dcefd9); color: var(--ts-ink, #1f2d3a); font-size: .98rem; line-height: 1.4;
+}
+.room-note a { color: inherit; font-weight: 700; }
+.room-note-btn {
+  font: inherit; font-weight: 700; padding: .45rem .9rem; border-radius: 999px; cursor: pointer;
+  background: var(--ts-action, #2f6f96); color: #fff; border: 2px solid var(--ts-action-edge, #245a7a);
+}
+.room-readonly main > section { display: none; }

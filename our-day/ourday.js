@@ -11,7 +11,10 @@
    - checks are gentle (dimmed, never removed or marked wrong);
    - every detail is the teacher's to set: times, colors, rooms,
      reminder lead time, chime, browser notifications;
-   - the schedule lives in this browser's localStorage only.
+   - on its own, the schedule lives in this browser's localStorage;
+     opened from a classroom (?classroom=<id>) it belongs to that
+     classroom: the teacher sets it, any staff member checks it off,
+     and every screen in the class sees the same day.
    ============================================================ */
 
 'use strict';
@@ -22,7 +25,14 @@ document.addEventListener('contextmenu', (e) => e.preventDefault());
 
 /* ---------- Storage ---------- */
 
-const OURDAY_KEY = 'workCycleTimer.ourday.v1';
+const DEVICE_KEY = 'workCycleTimer.ourday.v1';
+const CLASSROOM_ID = (function () {
+  const q = new URLSearchParams(location.search).get('classroom') || '';
+  return /^[A-Za-z0-9_-]{1,64}$/.test(q) ? q : '';
+})();
+const Q = CLASSROOM_ID ? '?classroom=' + encodeURIComponent(CLASSROOM_ID) : '';
+/* In a classroom, this browser keeps only a copy (so the board opens instantly). */
+const OURDAY_KEY = CLASSROOM_ID ? 'toolshed.ourday.class.' + CLASSROOM_ID : DEVICE_KEY;
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const DAY_LABEL = {
   mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday',
@@ -32,36 +42,36 @@ const DATE_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']; // Date#get
 
 /* Subject colors: calm, distinguishable, readable as bands and chips. */
 const SUBJECT_COLORS = [
-  { hex: '#4d84a6', name: 'Sky blue' },
-  { hex: '#2f87a3', name: 'Aqua' },
-  { hex: '#35837e', name: 'Teal' },
+  { hex: '#457695', name: 'Sky blue' },
+  { hex: '#2a7a93', name: 'Aqua' },
+  { hex: '#327c77', name: 'Teal' },
   { hex: '#5f9a6a', name: 'Green' },
   { hex: '#628f5d', name: 'Leaf' },
   { hex: '#7a9a5a', name: 'Sage' },
   { hex: '#c2a13c', name: 'Mustard' },
   { hex: '#d9a05f', name: 'Amber' },
-  { hex: '#c26a3c', name: 'Apricot' },
+  { hex: '#ab5d35', name: 'Apricot' },
   { hex: '#d9825f', name: 'Coral' },
-  { hex: '#c25f7e', name: 'Rose' },
+  { hex: '#ba4b6e', name: 'Rose' },
   { hex: '#9a5b8a', name: 'Plum' },
-  { hex: '#7a6fc0', name: 'Purple' },
+  { hex: '#7064bb', name: 'Purple' },
   { hex: '#5f7cb8', name: 'Indigo' },
   { hex: '#94b4c3', name: 'Steel' },
-  { hex: '#8a7566', name: 'Brown' }
+  { hex: '#816e5f', name: 'Brown' }
 ];
 
 /* A gentle example week — Mon-Fri, with real gaps (snack, recess, lunch). */
 const SAMPLE = [
-  ['Morning Meeting', '08:15', '08:45', '#7a6fc0', 'Carpet'],
-  ['Literacy',        '08:45', '09:30', '#4d84a6', 'Reading corner'],
+  ['Morning Meeting', '08:15', '08:45', '#7064bb', 'Carpet'],
+  ['Literacy',        '08:45', '09:30', '#457695', 'Reading corner'],
   ['Snack',           '09:30', '09:45', '#d9a05f', 'Classroom'],
-  ['Math',            '09:45', '10:30', '#35837e', 'Classroom'],
+  ['Math',            '09:45', '10:30', '#327c77', 'Classroom'],
   ['Recess',          '10:30', '10:45', '#628f5d', 'Playground'],
   ['Science',         '10:45', '11:30', '#5f9a6a', 'Science room'],
-  ['Lunch',           '11:30', '12:15', '#c26a3c', 'Cafeteria'],
-  ['Art',             '12:15', '13:00', '#c25f7e', 'Craft room'],
+  ['Lunch',           '11:30', '12:15', '#ab5d35', 'Cafeteria'],
+  ['Art',             '12:15', '13:00', '#ba4b6e', 'Craft room'],
   ['Social Studies',  '13:00', '13:45', '#5f7cb8', 'Classroom'],
-  ['Wrap-up',         '13:45', '14:15', '#8a7566', 'Carpet']
+  ['Wrap-up',         '13:45', '14:15', '#816e5f', 'Carpet']
 ];
 
 function defaultData() {
@@ -112,10 +122,10 @@ function coerceDays(raw, days) {
   }
 }
 
-function loadData() {
+function loadData(key) {
   const data = defaultData();
   try {
-    const raw = localStorage.getItem(OURDAY_KEY);
+    const raw = localStorage.getItem(key || OURDAY_KEY);
     if (raw) {
       const s = JSON.parse(raw);
       if (s && typeof s === 'object') {
@@ -143,6 +153,7 @@ function saveData() {
   pruneChecks();
   try { localStorage.setItem(OURDAY_KEY, JSON.stringify(data)); }
   catch (err) { /* storage blocked — session-only */ }
+  if (CLASSROOM_ID) roomScheduleChanged();
 }
 
 let data = loadData();
@@ -261,10 +272,10 @@ function initChrome(page) {
   ToolshedCommon.initCommon({
     title: 'Our Day',
     subtitle: 'The Learning Toolshed',
-    brandHref: 'index.html',
+    brandHref: 'index.html' + Q,
     tools: [
-      { id: 'today', name: 'Today', href: 'index.html' },
-      { id: 'setup', name: 'Setup', href: 'setup.html' }
+      { id: 'today', name: 'Today', href: 'index.html' + Q },
+      { id: 'setup', name: 'Setup', href: 'setup.html' + Q }
     ],
     activeTool: page,
     showSoundBtn: true,
@@ -276,7 +287,7 @@ function initChrome(page) {
         const el = document.getElementById('settings');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        window.location.href = 'setup.html#settings';
+        window.location.href = 'setup.html' + Q + '#settings';
       }
     },
     showHomeBtn: true
@@ -510,7 +521,9 @@ function updateNowCard(blocks) {
     set('nowNote', '');
     el.nowFill.style.width = '0%';
     card.style.setProperty('--band', 'var(--accent)');
-    el.nowCta.innerHTML = 'Build the week in <a href="setup.html">Setup</a>.';
+    el.nowCta.innerHTML = CLASSROOM_ID && !room.can.setup
+      ? 'The classroom’s teacher builds the week in Setup.'
+      : 'Build the week in <a href="setup.html' + Q + '">Setup</a>.';
     updateNextCard(null, t);
     return;
   }
@@ -687,8 +700,10 @@ function autoCheckPass(blocks) {
   const arr = checkedIds();
   for (const b of blocks) {
     if (toMin(b.end) <= t && arr.indexOf(b.id) === -1) {
+      if (CLASSROOM_ID && !room.can.check) continue;
       arr.push(b.id);
       changed = true;
+      if (CLASSROOM_ID) roomCheck(b.id, true);
     }
   }
   if (changed) {
@@ -810,11 +825,13 @@ function tick() {
 }
 
 function toggleCheck(id) {
+  if (CLASSROOM_ID && !room.can.check) return;      // administrators look, staff check
   const arr = checkedIds();
   const i = arr.indexOf(id);
   if (i >= 0) arr.splice(i, 1);
   else arr.push(id);
   saveData();
+  if (CLASSROOM_ID) roomCheck(id, i < 0);
   const blocks = todayBlocks();
   const li = el.list.querySelector('.block-row[data-row-id="' + id + '"]');
   const b = blocks && blocks.find((x) => x.id === id);
@@ -1437,6 +1454,154 @@ function startFit() {
 }
 
 /* ============================================================
+   Classroom mode: the schedule belongs to a classroom
+   ============================================================ */
+
+const room = { name: '', can: { setup: false, check: false }, sent: '', pushTimer: null, page: 'today', ready: false };
+
+async function roomApi(method, path, body) {
+  const opts = { method, credentials: 'same-origin', headers: {} };
+  if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  const r = await fetch('/api' + path, opts);
+  let d = null;
+  try { d = await r.json(); } catch (e) { /* empty */ }
+  if (r.status === 401 && window.ToolshedCommon && ToolshedCommon.account) {
+    location.replace(ToolshedCommon.account.loginUrl(location.pathname + location.search));
+  }
+  if (!r.ok) throw new Error((d && d.error && d.error.message) || 'Something went wrong (' + r.status + ').');
+  return d;
+}
+
+function scheduleSnapshot() { return JSON.stringify({ days: data.days, settings: data.settings }); }
+
+function roomRender() {
+  if (room.page === 'setup') { renderWeek(); syncSettingsControls(); }
+  else fullRender();
+}
+
+/* A note at the top of the page: whose schedule this is, and anything to do about it. */
+function roomNote(html, actions) {
+  let n = document.getElementById('roomNote');
+  if (!n) {
+    n = document.createElement('div');
+    n.id = 'roomNote';
+    n.className = 'room-note';
+    n.setAttribute('role', 'status');
+    const main = document.querySelector('main');
+    main.insertBefore(n, main.firstChild);
+  }
+  n.innerHTML = html;
+  for (const a of actions || []) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'room-note-btn';
+    b.textContent = a.label;
+    b.addEventListener('click', a.run);
+    n.appendChild(b);
+  }
+}
+function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+/* Pull the classroom's schedule and today's check-offs. Returns true when something changed. */
+async function roomPull() {
+  const d = await roomApi('GET', '/classrooms/' + encodeURIComponent(CLASSROOM_ID) + '/ourday?date=' + dateKey());
+  room.can = d.can || room.can;
+  room.name = (d.classroom && d.classroom.name) || room.name;
+  room.empty = !d.days;
+  const before = scheduleSnapshot() + JSON.stringify(data.checks[dateKey()] || []);
+  if (d.days) {
+    const fresh = defaultData();
+    coerceDays(d.days, fresh.days);
+    data.days = fresh.days;
+    if (d.settings) Object.assign(data.settings, d.settings);
+    room.sent = scheduleSnapshot();
+  }
+  data.checks[dateKey()] = Array.isArray(d.checks) ? d.checks.slice() : [];
+  const changed = before !== scheduleSnapshot() + JSON.stringify(data.checks[dateKey()]);
+  try { localStorage.setItem(OURDAY_KEY, JSON.stringify(data)); } catch (e) { /* session only */ }
+  return changed;
+}
+
+/* The teacher changed the week or a setting: save it to the classroom (a moment later, once). */
+function roomScheduleChanged() {
+  if (!room.ready || !room.can.setup) return;
+  clearTimeout(room.pushTimer);
+  room.pushTimer = setTimeout(roomPush, 600);
+}
+async function roomPush() {
+  const snap = scheduleSnapshot();
+  if (snap === room.sent) return;
+  try {
+    await roomApi('PUT', '/classrooms/' + encodeURIComponent(CLASSROOM_ID) + '/ourday', { days: data.days, settings: data.settings });
+    room.sent = snap;
+    roomNoteDefault();
+  } catch (e) {
+    roomNote('<strong>Not saved to ' + esc(room.name || 'the classroom') + ' yet.</strong> ' + esc(e.message), [{ label: 'Try again', run: roomPush }]);
+  }
+}
+
+async function roomCheck(blockId, done) {
+  try {
+    const d = await roomApi('POST', '/classrooms/' + encodeURIComponent(CLASSROOM_ID) + '/ourday/checks', { date: dateKey(), block_id: blockId, done });
+    data.checks[dateKey()] = d.checks;
+  } catch (e) {
+    roomNote('<strong>That check-off didn’t reach the class.</strong> ' + esc(e.message));
+  }
+}
+
+function deviceHasSchedule() {
+  const mine = loadData(DEVICE_KEY);
+  return DAYS.some((d) => mine.days[d].blocks.length) ? mine : null;
+}
+
+function roomNoteDefault() {
+  const name = esc(room.name || 'this classroom');
+  if (room.page === 'setup' && !room.can.setup) {
+    roomNote('This is <strong>' + name + '</strong>’s day. Only its teacher changes the schedule; you can check parts off on <a href="index.html' + Q + '">Today</a>.');
+    document.body.classList.add('room-readonly');
+    return;
+  }
+  const mine = room.empty && room.can.setup ? deviceHasSchedule() : null;
+  if (mine) {
+    roomNote('<strong>' + name + '</strong> has no Our Day yet. This device already has a schedule.', [{
+      label: 'Use this device’s schedule for ' + (room.name || 'this classroom'),
+      run: async () => {
+        data.days = mine.days;
+        Object.assign(data.settings, mine.settings);
+        room.empty = false;
+        await roomPush();
+        roomRender();
+      }
+    }]);
+    return;
+  }
+  roomNote('Our Day for <strong>' + name + '</strong> — everyone in the class sees the same day' +
+    (room.can.check ? ', and your check-offs show on every screen.' : '.'));
+}
+
+function roomStart(page) {
+  room.page = page;
+  const go = () => roomPull().then((changed) => {
+    if (!room.ready) {
+      room.ready = true;
+      roomNoteDefault();
+      if (window.ToolshedShell && ToolshedShell.setPath) {
+        ToolshedShell.setPath([{ label: 'Home', href: '/home/' },
+          { label: room.name || 'Classroom', href: '/classrooms/#/c/' + encodeURIComponent(CLASSROOM_ID) },
+          { label: 'Our Day' }]);
+      }
+      roomRender();
+    } else if (changed) roomRender();
+  }).catch((e) => roomNote('<strong>Can’t reach the classroom right now.</strong> ' + esc(e.message) + ' The board shows the last copy on this device.'));
+  go();
+  /* Today: other staff check parts off; follow along every 10 seconds while the page is open. */
+  if (page !== 'setup') {
+    setInterval(() => { if (!document.hidden) go(); }, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
+  }
+}
+
+/* ============================================================
    Boot
    ============================================================ */
 
@@ -1459,6 +1624,7 @@ function boot() {
 
   if (page === 'setup') initSetup();
   else { initToday(); startFit(); }
+  if (CLASSROOM_ID) roomStart(page);
 }
 
 boot();

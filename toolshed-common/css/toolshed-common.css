@@ -27,29 +27,23 @@
    Keep in step with THEMES array in toolshed-common.js.
    Site-specific additions: --dim (alias for --text-dim with per-theme tweaks),
    --why-bg/--why-border (card highlights), --hold-bg/--hold-text/--hold-border (hold button). */
-:root {
-  --bg: #f2f6f8;
-  --surface: #ffffff;
-  --surface-2: #e9eff3;
-  --text: #33414d;
-  --text-dim: #6b7c8a;
-  --dim: #6b7c8a;
-  --border: #d5dfe6;
-  --border-strong: #b9c8d3;
-  --accent: #4d84a6;
-  --accent2: #628f5d;
-  --why-bg: #e9eff3;
-  --why-border: #d5dfe6;
-  --hold-bg: #fdf3dd;
-  --hold-text: #7a5c1e;
-  --hold-border: #eeddb3;
+:root,
+[data-theme="toolshed"] {
+  --bg: #eaf4fa; --surface: #ffffff; --surface-2: #e1eef7;
+  --text: #2b3745; --text-dim: #5f6b77; --dim: #5f6b77;
+  --border: #d6e4ee; --border-strong: #b9cbd8;
+  --accent: #2f6f96; --accent2: #4f8a4a;
+  --why-bg: #e1eef7; --why-border: #d6e4ee;
+  --hold-bg: #fff1cf; --hold-text: #6b4b10; --hold-border: #f1e4c2;
+
+  --foot-img: url("../img/footers/calm.jpg");
 }
 
 [data-theme="calm"] {
   --bg: #f2f6f8; --surface: #ffffff; --surface-2: #e9eff3;
-  --text: #33414d; --text-dim: #6b7c8a; --dim: #6b7c8a;
+  --text: #33414d; --text-dim: #62727f; --dim: #62727f;
   --border: #d5dfe6; --border-strong: #b9c8d3;
-  --accent: #4d84a6; --accent2: #628f5d;
+  --accent: #457695; --accent2: #628f5d;
   --why-bg: #e9eff3; --why-border: #d5dfe6;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
 
@@ -57,9 +51,9 @@
 }
 [data-theme="lavender"] {
   --bg: #f5f3fb; --surface: #ffffff; --surface-2: #ece8f7;
-  --text: #3d3a52; --text-dim: #75708f; --dim: #75708f;
+  --text: #3d3a52; --text-dim: #706c89; --dim: #706c89;
   --border: #ddd7ef; --border-strong: #c5bce6;
-  --accent: #7a6fc0; --accent2: #6a9a76;
+  --accent: #7064bb; --accent2: #6a9a76;
   --why-bg: #ece8f7; --why-border: #ddd7ef;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
 
@@ -67,9 +61,9 @@
 }
 [data-theme="mint"] {
   --bg: #eef8f3; --surface: #ffffff; --surface-2: #e0f0e8;
-  --text: #2f4640; --text-dim: #648076; --dim: #648076;
+  --text: #2f4640; --text-dim: #5c766d; --dim: #5c766d;
   --border: #cfe6dc; --border-strong: #aed2c3;
-  --accent: #35837e; --accent2: #6f9a58;
+  --accent: #327c77; --accent2: #6f9a58;
   --why-bg: #e0f0e8; --why-border: #cfe6dc;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
 
@@ -77,9 +71,9 @@
 }
 [data-theme="peach"] {
   --bg: #fdf6ef; --surface: #fffdfb; --surface-2: #f9ece0;
-  --text: #4d3f34; --text-dim: #8a7566; --dim: #8a7566;
+  --text: #4d3f34; --text-dim: #816e5f; --dim: #816e5f;
   --border: #f0e0d0; --border-strong: #e0c9b4;
-  --accent: #c26a3c; --accent2: #7a9a5a;
+  --accent: #ab5d35; --accent2: #7a9a5a;
   --why-bg: #f9ece0; --why-border: #f0e0d0;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
 
@@ -87,9 +81,9 @@
 }
 [data-theme="rose"] {
   --bg: #fdf4f6; --surface: #ffffff; --surface-2: #f9e7ec;
-  --text: #4f3540; --text-dim: #8c6b78; --dim: #8c6b78;
+  --text: #4f3540; --text-dim: #886874; --dim: #886874;
   --border: #f2dae1; --border-strong: #e4c2cd;
-  --accent: #c25f7e; --accent2: #6f9466;
+  --accent: #ba4b6e; --accent2: #6f9466;
   --why-bg: #f9e7ec; --why-border: #f2dae1;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
 
@@ -97,9 +91,9 @@
 }
 [data-theme="ocean"] {
   --bg: #eef8fa; --surface: #ffffff; --surface-2: #dff0f4;
-  --text: #2c4750; --text-dim: #5f7f89; --dim: #5f7f89;
+  --text: #2c4750; --text-dim: #58757e; --dim: #58757e;
   --border: #cfe6eb; --border-strong: #aed3dc;
-  --accent: #2f87a3; --accent2: #5f9a6a;
+  --accent: #2a7a93; --accent2: #5f9a6a;
   --why-bg: #dff0f4; --why-border: #cfe6eb;
   --hold-bg: #fdf3dd; --hold-text: #7a5c1e; --hold-border: #eeddb3;
 
@@ -107,7 +101,7 @@
 }
 [data-theme="low"] {
   --bg: #eef1f3; --surface: #f6f8f9; --surface-2: #eaedef;
-  --text: #5b6570; --text-dim: #838d97; --dim: #838d97;
+  --text: #5b6570; --text-dim: #828c96; --dim: #828c96;
   --border: #e2e6e9; --border-strong: #d3d9dd;
   --accent: #94b4c3; --accent2: #a9c5a5;
   --why-bg: #eaedef; --why-border: #e2e6e9;
@@ -223,6 +217,44 @@ a:hover, a:focus-visible { text-decoration: underline; }
 .hold-fill { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left center; border-radius: 50%; }
 .hold-icon { display: inline-flex; align-items: center; }
 .hold-icon svg { display: block; }
+
+/* ---------- Account button (site-wide sign-in) ---------- */
+.account-slot { position: relative; order: 99; display: flex; align-items: center; }
+.site-head:not(:has(.theme-wrap, .header-tools)) > .account-slot { margin-left: auto; }
+.account-btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 999px;
+  padding: .3rem .8rem .3rem .4rem; min-height: 40px;
+  font: inherit; font-size: .85rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  text-decoration: none;
+}
+a.account-btn { padding-left: .6rem; }
+.account-btn:hover, .account-btn[aria-expanded="true"] { border-color: var(--accent); text-decoration: none; }
+.account-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.account-ico { display: inline-flex; color: var(--accent); }
+.account-avatar {
+  display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font-weight: 800; font-size: .85rem;
+}
+.account-label { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; }
+.account-menu {
+  position: absolute; right: 0; top: calc(100% + .4rem); z-index: 60; min-width: 14rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: .4rem; display: flex; flex-direction: column;
+}
+.account-menu[hidden] { display: none; }
+.account-who { margin: 0; padding: .45rem .6rem .55rem; border-bottom: 1px solid var(--border); display: grid; font-size: .82rem; color: var(--dim); }
+.account-who strong { color: var(--text); font-size: .92rem; }
+.account-menu a, .account-menu button {
+  display: block; text-align: left; padding: .55rem .6rem; border-radius: 8px; color: var(--text);
+  background: none; border: 0; font: inherit; font-size: .9rem; cursor: pointer; text-decoration: none;
+}
+.account-menu a:hover, .account-menu button:hover, .account-menu a:focus-visible, .account-menu button:focus-visible { background: var(--surface-2); text-decoration: none; }
+@media (max-width: 640px) {
+  .account-label { display: none; }
+  .account-btn, a.account-btn { padding: .3rem; }
+}
 
 /* ---------- Footer (shared across every Toolshed page) ----------
    Scene on top — a little workbench vignette drawn purely in the

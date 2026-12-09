@@ -1,0 +1,53 @@
+/* Live boxes on a student's dashboard (Our Day, First-Then), shared by
+   the student's page and the staff preview. Calm: nothing flashes; done is dimmed, never removed. */
+.stu-od-now { margin: 0 0 .7rem; display: flex; flex-direction: column; gap: .1rem; }
+.stu-od-kicker { font-size: .9rem; font-weight: 700; color: #4a5a68; }
+.stu-od-now strong { font-size: 1.6rem; line-height: 1.15; }
+.stu-od-line { position: relative; height: 34px; border-radius: 10px; background: #eef2f5; overflow: hidden; }
+.stu-od-seg { position: absolute; top: 0; bottom: 0; border-right: 2px solid #fff; transition: opacity .4s; }
+.stu-od-seg.is-done { opacity: .28; }
+.stu-od-seg.is-now { box-shadow: inset 0 0 0 3px rgba(0,0,0,.35); }
+.stu-od-tick { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #24323f; border-radius: 2px; }
+.stu-od-ends { display: flex; justify-content: space-between; font-size: .85rem; color: #4a5a68; margin-top: .25rem; }
+.stu-od-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.stu-od-row { display: grid; grid-template-columns: 4.2rem 1fr auto; align-items: center; gap: .6rem;
+  padding: .45rem .7rem; border-radius: 10px; background: #f6f8fa; border-left: 8px solid var(--band, #457695); transition: opacity .4s; }
+.stu-od-row.is-done { opacity: .4; }
+.stu-od-row.is-now { background: #fff; box-shadow: 0 0 0 2px var(--band, #457695); }
+.stu-od-time { font-variant-numeric: tabular-nums; color: #4a5a68; font-size: .95rem; }
+.stu-od-name { font-weight: 700; font-size: 1.1rem; }
+.stu-od-mark { font-weight: 700; color: #2c6e3f; }
+
+.stu-ft { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem; }
+.stu-ft-side { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .6rem; border-radius: 14px; background: #f6f8fa; text-align: center; transition: opacity .4s; }
+.stu-ft-word { font-weight: 800; font-size: 1.05rem; }
+.stu-ft-pic { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 14px; background: #fff; }
+.stu-ft-pic svg { width: 80px; height: 80px; }
+.stu-ft-pic.is-color { box-shadow: inset 0 0 0 4px rgba(255,255,255,.6); }
+.stu-ft-pic.is-words { display: none; }
+.stu-ft-label { font-size: 1.25rem; line-height: 1.2; word-break: break-word; }
+.stu-ft-arrow { font-size: 1.8rem; font-weight: 800; color: #4a5a68; }
+.stu-ft.is-first-done .is-first { opacity: .45; }
+.stu-ft.is-first-done .is-then { background: #fff; box-shadow: 0 0 0 3px #327c77; }
+.stu-ft-done { font-weight: 800; color: #2c6e3f; }
+@media (prefers-reduced-motion: reduce) { .stu-od-seg, .stu-od-row, .stu-ft-side { transition: none; } }
+
+/* What's next */
+.stu-next { display: flex; flex-direction: column; gap: .35rem; }
+.stu-next-kicker { font-size: .9rem; font-weight: 700; color: #4a5a68; }
+.stu-next-now { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.stu-next-big { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
+.stu-next-when { margin: 0; color: #4a5a68; font-size: 1.05rem; }
+.stu-next-bar { height: 16px; border-radius: 999px; background: #eef2f5; overflow: hidden; }
+.stu-next-bar span { display: block; height: 100%; background: var(--band, #457695); border-radius: 999px; transition: width 1s linear; }
+.stu-next.is-soon { background: #fff7e0; border-radius: 14px; padding: .5rem .7rem; box-shadow: 0 0 0 3px #f2c94c; }
+/* My stars */
+.stu-tok { display: flex; flex-direction: column; gap: .7rem; align-items: center; text-align: center; }
+.stu-tok-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.stu-tok-dot { width: 40px; height: 40px; border-radius: 50%; border: 3px dashed #c3ced8; display: grid; place-items: center; background: #fff; }
+.stu-tok-dot.is-on { border: 3px solid #b0811e; background: #fff7e0; }
+.stu-tok-dot svg { width: 30px; height: 30px; }
+.stu-tok-reward { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; }
+.stu-tok-reward svg { width: 52px; height: 52px; }
+.stu-tok.is-earned .stu-tok-reward { background: #fff7e0; padding: .4rem .8rem; border-radius: 14px; box-shadow: 0 0 0 3px #f2c94c; }
+@media (prefers-reduced-motion: reduce) { .stu-next-bar span { transition: none; } }

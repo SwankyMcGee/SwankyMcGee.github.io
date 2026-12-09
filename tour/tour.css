@@ -1,0 +1,17 @@
+/* Guided looks: a tool in three pictures, then sign in. */
+.tour { max-width: 980px; margin: 0 auto; padding: 2rem 1.2rem 3rem; font-family: var(--ts-font); color: var(--ts-ink); }
+.tour-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 .4rem; line-height: 1.1; }
+.tour-head h1::before { content: ''; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--tool); margin-right: .45em; vertical-align: .08em; }
+.tour-lead { font-size: 1.2rem; margin: 0 0 2rem; max-width: 40em; line-height: 1.45; }
+.tour-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.tour-step { counter-increment: step; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: center;
+  background: #fff; border-radius: var(--ts-radius); padding: 1.2rem; box-shadow: 0 0 0 2px var(--ts-border); }
+.tour-step img { width: 100%; height: auto; max-height: 460px; object-fit: contain; object-position: top; border-radius: var(--ts-radius-sm); box-shadow: 0 0 0 1px var(--ts-border); background: #f6f8fa; }
+.tour-step h2 { font-size: 1.35rem; margin: 0 0 .4rem; }
+.tour-step h2::before { content: counter(step); display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+  background: var(--tool); color: #fff; font-size: .85em; margin-right: .5em; }
+.tour-step p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+.tour-cta { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: 2.2rem; }
+.tour-signin { font-size: 1.15rem; }
+.tour-note { margin-top: .6rem; }
+@media (max-width: 720px) { .tour-step { grid-template-columns: 1fr; } }

@@ -2,140 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-<link rel="icon" href="../../favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<title>Troubleshooting — Word Workshop — The Learning Toolshed</title>
-<meta name="description" content="Word Workshop — what to try, in order. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:title" content="Troubleshooting — Word Workshop — The Learning Toolshed">
-<meta property="og:description" content="Word Workshop — what to try, in order. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Learning Toolshed">
-<meta property="og:url" content="https://thelearningtoolshed.com/resources/word-workshop/troubleshooting.html">
-<link rel="canonical" href="https://thelearningtoolshed.com/resources/word-workshop/troubleshooting.html">
-<link rel="stylesheet" href="../../toolshed-common/css/toolshed-common.css">
-<link rel="stylesheet" href="../../site.css">
-<script src="../../toolshed-common/js/toolshed-common.js"></script>
-<script src="../../site.js"></script>
+<script src="/toolshed-common/js/shell.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/shell.css">
+<title>Moved — The Learning Toolshed</title>
+<link rel="canonical" href="https://thelearningtoolshed.com/help/word-workshop.html#fix">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/help/word-workshop.html#fix">
+<script>location.replace('/help/word-workshop.html#fix');</script>
 </head>
-<body>
-
-<header class="site-head">
-  <a class="brand" href="../../index.html">The Learning Toolshed</a>
-  <nav class="site-nav" aria-label="Site pages">
-    <a href="../../index.html">Home</a>
-    <a href="../../tools.html">Tools</a>
-    <a href="../../resources.html" aria-current="location">Resources</a>
-  </nav>
-</header>
-<div class="subbar">
-  <nav class="site-nav" aria-label="Resource pages">
-    <a href="../../resources.html">All resources</a>
-    <a href="quick-start.html">Quick start</a>
-    <a href="guide.html">Guide</a>
-    <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
-  </nav>
-</div>
-
-<main>
-  <h1>Troubleshooting</h1>
-  <p class="meta">Word Workshop · what to try, in order · App state: November 2026</p>
-
-  <h2>I tapped a button and nothing happened</h2>
-  <p><strong>Hold it.</strong> Every sensitive control needs a continuous hold — one second for
-    <span class="lbl">Skip</span>, <span class="lbl">Chime</span>, <span class="lbl">Fullscreen</span>
-    and <span class="lbl">Home</span>, three seconds for <span class="lbl">Settings</span>. Watch the
-    thin bar fill along the button while you press; let it fill completely. A quick tap does nothing
-    on purpose. Works with a mouse, a finger, or by holding <strong>Enter</strong>/<strong>Space</strong>.</p>
-
-  <h2>The words aren't being read aloud</h2>
-  <ol class="steps">
-    <li><strong>Check the device volume</strong> and whether the tablet or laptop is muted.</li>
-    <li><strong>Tap once first.</strong> Browsers only allow speech after a person has interacted
-      with the page, so the very first question of a session may be silent — the second one onward
-      speaks.</li>
-    <li><strong>Voices come from the device.</strong> Word Workshop uses the browser's built-in
-      speech; a machine with no voice installed still works, just quietly. Nothing is downloaded and
-      no account is needed.</li>
-  </ol>
-  <p>The activity never waits on the voice: a reading is capped at twelve seconds, and with no voice
-    available the words are still walked through one at a time so the question sequences correctly
-    in silence.</p>
-  <p class="meta">Note: <span class="lbl">Chime: on</span> / <span class="lbl">Chime: off</span>
-    (hold one second) controls only the soft answer chime — turning it off never mutes the
-    reading.</p>
-
-  <h2>The questions are too easy / too hard</h2>
-  <p>Change the <span class="lbl">Grade level</span> — it sits on the home page and at the top of
-    every activity page. K and 1 are picture words, 2&ndash;3 early elementary, 4&ndash;5 upper
-    elementary, 6&ndash;8 middle, 9&ndash;12 high school. The grade changes the vocabulary, story
-    length and sentence complexity, not just the label.</p>
-  <p>For a narrower change, use the activity's own <em>practice</em> chips — for example turn off
-    <span class="lbl">Word tense</span> and leave <span class="lbl">Capital letters</span> and
-    <span class="lbl">Punctuation</span> on. At least one chip is always kept on; turning off the
-    last one leaves it selected.</p>
-
-  <h2>It revealed the answer when I only got it wrong twice</h2>
-  <p>By design. Two wrong tries reveal (<span class="lbl">Here it is: &hellip;</span>) rather than
-    ask a third, fourth and fifth time — that is what stops a learner from getting stuck on one
-    question. The reveal counts as done but earns no points, so the score stays an honest count of
-    successes.</p>
-
-  <h2>Can I reset the score?</h2>
-  <p>There is no reset button, and the total never goes down — it counts successes only, across all
-    four activities and every session. To start completely fresh, clear this site's data in the browser
-    (Chrome: &#8942; menu &rarr; Settings &rarr; Privacy and security &rarr; Clear browsing data
-    &rarr; Cookies and other site data). That also clears the grade, practice choices and palette, so
-    set them again afterwards.</p>
-
-  <h2>Settings aren't remembered</h2>
-  <p>The grade, practice choices, chime and score are saved in this browser's local storage. They
-    will not follow you if you:</p>
-  <ul>
-    <li>switch browser, device or computer — each keeps its own copy;</li>
-    <li>use a private/incognito window — it forgets everything when it closes;</li>
-    <li>have local storage blocked by school IT policy or a "block third-party cookies" setting.</li>
-  </ul>
-  <p>If local storage is blocked the activities still run normally — nothing is remembered between
-    sessions. Clearing the site's data also clears them.</p>
-
-  <h2>The <span class="lbl">Continue: &hellip;</span> strip is missing</h2>
-  <p>It appears on the home page only after at least one activity has been played <em>in this
-    browser</em>. The home page never records itself as "last", so visiting the home page alone won't
-    create it. If it was there yesterday and isn't today, you're likely in a different browser or a
-    private window.</p>
-
-  <h2>The picture symbols aren't showing</h2>
-  <p>The symbol drawings are bundled with the page itself, not fetched from anywhere, so they load
-    offline and always appear with the words. If a symbol looks missing, reload the page — and check
-    you're on the live site rather than an old copy saved to disk.</p>
-
-  <h2>The page looks different from what I expected</h2>
-  <p>Eleven color palettes are shared across the whole Toolshed, and one may have been picked on
-    another tool. Click &#127912; <span class="lbl">Palette</span> and choose
-    <span class="lbl">Calm</span> to return to the default. Only the colors change — the layout and
-    the wording stay the same in every palette, including <span class="lbl">High contrast</span> and
-    the dark themes.</p>
-
-  <h2>Our Day's reminder notice isn't showing here</h2>
-  <p>The small top-right notice from Our Day appears only when this page is served from the Toolshed
-    site (<span class="lbl">swankymcgee.github.io</span>) and Our Day has a schedule with reminders
-    turned on. Opened straight from disk, the tool stays fully offline and no request is ever made —
-    that's expected, not a fault.</p>
-
-  <h2>Still stuck?</h2>
-  <p>Work through the <a href="quick-start.html">quick start</a> once from the top — most issues are
-    a hold that was too short or sound being off. For the full behaviour of every setting, see the
-    <a href="guide.html">guide</a>. If something genuinely looks broken, send it through the
-    <a href="../../ideas.html">Ideas Engine</a>.</p>
-</main>
-
-<footer class="site-foot">
-  <p class="foot-phrase">Staff resources for <a href="../../index.html">The Learning Toolshed</a></p>
-  <p class="foot-meta"><a href="../../index.html">Home</a> &#183; App state: November 2026</p>
-</footer>
-
+<body class="ts-page">
+<main class="help"><p>This page moved to <a href="/help/word-workshop.html#fix">/help/word-workshop.html#fix</a>.</p></main>
 </body>
 </html>

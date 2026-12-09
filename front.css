@@ -1,0 +1,34 @@
+/* The front page (docs/superpowers/specs/2026-12-03-front-end-redesign-design.md) */
+body.front { margin: 0; }
+.front-hero, .front-wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+.front-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 40px; padding-top: 36px; padding-bottom: 20px; }
+.front-hero-text { flex: 1 1 440px; min-width: 0; }
+.front-pill { display: inline-block; margin: 0 0 16px; padding: 6px 14px; background: #fff1cf; color: #6b4b10; border-radius: 999px; font-weight: 800; font-size: 15px; }
+.front h1 { font-size: clamp(36px, 6vw, 54px); margin: 0 0 18px; }
+.front-lede { font-size: 20px; margin: 0 0 30px; max-width: 32em; color: #3f5263; }
+.front-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.front-big { min-height: 58px; padding: 0 28px; font-size: 19px; text-align: center; }
+.front-look { color: #2c5a2f; border-color: #8bbf86; }
+.front-shed { flex: 0 1 340px; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.front-wave { display: block; width: 100%; height: 60px; fill: var(--ts-grass); margin-top: 8px; }
+.front-tools { background: var(--ts-grass); padding-bottom: 56px; }
+.front-tools h2 { font-size: 32px; margin: 0 0 6px; }
+.front-sub { margin: 0 0 26px; color: #3f5263; }
+.front-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.front-tool { display: flex; flex-direction: column; gap: 8px; padding: 22px; background: #fff; border-radius: var(--ts-radius); border-bottom: 5px solid var(--tool); text-decoration: none; color: var(--text); }
+.front-tool:hover { transform: translateY(-2px); }
+.front-tool:focus-visible { outline: 3px solid var(--ts-action); outline-offset: 3px; }
+.front-tool strong { font-weight: 900; font-size: 21px; color: var(--ts-ink); }
+.front-tool span:not(.front-icon) { font-size: 16px; color: #3f5263; }
+.front-tool em { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 800; color: #245a7a; }
+.front-tool--look em { color: var(--ts-todo); }
+.front-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--tint); }
+.front-icon svg { width: 28px; height: 28px; fill: none; stroke: var(--tool); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.front-more { margin: 22px 0 0; font-size: 16px; }
+.front-more a { color: #245a7a; font-weight: 800; }
+.front-foot { background: var(--ts-grass-2); color: #2f4a35; font-size: 15px; }
+.front-foot .front-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 20px; padding-bottom: 20px; }
+.front-foot p { margin: 0; }
+.front-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.front-links a { color: inherit; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .front-tool:hover { transform: none; } }

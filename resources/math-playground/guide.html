@@ -2,165 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-<link rel="icon" href="../../favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<title>Guide — Math Playground — The Learning Toolshed</title>
-<meta name="description" content="Math Playground — task by task. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:title" content="Guide — Math Playground — The Learning Toolshed">
-<meta property="og:description" content="Math Playground — task by task. Staff classroom tools from The Learning Toolshed, no sign-in, runs in your browser.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Learning Toolshed">
-<meta property="og:url" content="https://thelearningtoolshed.com/resources/math-playground/guide.html">
-<link rel="canonical" href="https://thelearningtoolshed.com/resources/math-playground/guide.html">
-<link rel="stylesheet" href="../../toolshed-common/css/toolshed-common.css">
-<link rel="stylesheet" href="../../site.css">
-<script src="../../toolshed-common/js/toolshed-common.js"></script>
-<script src="../../site.js"></script>
+<script src="/toolshed-common/js/shell.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/shell.css">
+<title>Moved — The Learning Toolshed</title>
+<link rel="canonical" href="https://thelearningtoolshed.com/help/math-playground.html">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/help/math-playground.html">
+<script>location.replace('/help/math-playground.html');</script>
 </head>
-<body>
-
-<header class="site-head">
-  <a class="brand" href="../../index.html">The Learning Toolshed</a>
-  <nav class="site-nav" aria-label="Site pages">
-    <a href="../../index.html">Home</a>
-    <a href="../../tools.html">Tools</a>
-    <a href="../../resources.html" aria-current="location">Resources</a>
-  </nav>
-</header>
-<div class="subbar">
-  <nav class="site-nav" aria-label="Resource pages">
-    <a href="../../resources.html">All resources</a>
-    <a href="quick-start.html">Quick start</a>
-    <a href="guide.html" aria-current="page">Guide</a>
-    <a href="troubleshooting.html">Troubleshooting</a>
-  </nav>
-</div>
-
-<main>
-  <h1>Guide</h1>
-  <p class="meta">Math Playground · task by task · App state: November 2026</p>
-
-  <h2>1. The home page</h2>
-  <p>The home page has three parts, top to bottom:</p>
-  <table>
-    <tr><th>Part</th><th>What it is for</th></tr>
-    <tr><td><span class="lbl">What should we practice?</span></td>
-      <td>Two rows of chips: <span class="lbl">Grade level</span> (K, 1, 2 &hellip; 9&ndash;12) and
-        <span class="lbl">Math operations</span> (&plus;, &minus;, &times;, &divide;). Everything
-        below and every activity page uses these picks, and they are remembered for next time.</td></tr>
-    <tr><td><span class="lbl">Continue: &hellip;</span> strip</td>
-      <td>Appears only after an activity has been played. One click returns to the last activity, at the
-        same grade and operations.</td></tr>
-    <tr><td><span class="lbl">Pick a game</span></td>
-      <td>The four activity cards. Each card's blurb says what the student will do.</td></tr>
-  </table>
-  <p class="meta">The note under the pickers changes with the grade: for K&ndash;2 it reads
-    <span class="lbl">Grades K&ndash;2 practice adding and subtracting. Multiplying and dividing
-    start in Grade 3.</span> For Grade 3 and up it prints the operations and the top number in play.</p>
-
-  <h2>2. Grade levels and operations</h2>
-  <p>Grades follow the CCSS bands: K&ndash;2 add and subtract only; multiplication and division
-    begin at Grade 3. An operation that does not apply is shown <em>disabled</em> with a plain-language
-    label rather than hidden, so nobody has to guess where it went:</p>
-  <ul>
-    <li><span class="lbl">Multiplying &mdash; not for Grade 2</span> — the grade is too low.</li>
-    <li><span class="lbl">Dividing &mdash; not in this game</span> — this activity doesn't include that one
-      (Counters, for instance, never divides).</li>
-  </ul>
-  <p>The number range comes from the smaller of the grade's own range and the activity's ceiling, and
-    the setup note always prints which it is using. <strong>Counters is deliberately capped at 20</strong>
-    so the dragging stays to a minimum.</p>
-
-  <h2>3. The four activities</h2>
-  <table>
-    <tr><th>Activity</th><th>The student's job</th><th>Notes</th></tr>
-    <tr><td><span class="lbl">Counters</span></td>
-      <td>Drag (or tap) counters into the ten-frames to show the answer, then press
-        <span class="lbl">Check</span>.</td>
-      <td>Up to 20; the tray carries 3&ndash;5 spare counters that are not part of the problem, and
-        the frames are sized to fit them, so a wrong guess still fits.</td></tr>
-    <tr><td><span class="lbl">Number Line</span></td>
-      <td>Move the hopper with the big <span class="lbl">+</span> / <span class="lbl">&minus;</span>
-        buttons or by dragging, then choose where it landed.</td>
-      <td>A badge shows the distance from the start (&minus;3, +7, 0). The choices unlock only when
-        the hopper reaches the landing; on arrival the hopper goes see-through with an outline and a
-        magnifier shows the number up close.</td></tr>
-    <tr><td><span class="lbl">Facts</span></td>
-      <td>One fact, three big choices.</td>
-      <td>The clearest one for a quick warm-up; the Hint button explains the fact.</td></tr>
-    <tr><td><span class="lbl">Story Problems</span></td>
-      <td>Read the short picture story and choose the answer.</td>
-      <td>Scene icons plus a proportional bar model show what is happening. Each problem rolls a
-        fresh name, nouns, containers and wording from a content bank, so stories rarely repeat.</td></tr>
-  </table>
-
-  <h2>4. What one round looks like</h2>
-  <ol class="steps">
-    <li><strong>Five problems.</strong> The progress dots at the top show how far through the round
-      the student is, and the score pill shows the running total.</li>
-    <li><strong>A correct answer</strong> gets a short congratulation, a soft two-note chime (if the
-      chime is on) and one point.</li>
-    <li><strong>A wrong answer</strong> gets neutral text and nothing else — no sound, no shake, no
-      red. The choices stay put so the student can try again.</li>
-    <li><strong>Two wrong tries</strong> reveal the answer kindly
-      (<span class="lbl">Here it is: &hellip;</span>) and move on. That problem earns no points, and
-      nothing else is lost.</li>
-    <li><strong>Hint</strong> appears on every problem and gives a nudge without giving the answer
-      away; <strong>Skip</strong> (hold one second) replaces the problem with a fresh one at the same
-      spot.</li>
-    <li><strong>After five</strong>, the congrats screen shows
-      <span class="lbl">You got 4 of 5 right this round.</span>, the saved total, and
-      <span class="lbl">Play again?</span></li>
-  </ol>
-
-  <div class="why">
-    <strong>Why the score only goes up:</strong> a total that can fall punishes a rough patch and
-    makes a student want to stop. Successes accumulate across all four activities and across sessions, so
-    the number is a record of what has been achieved — never a tally of mistakes. Skips and reveals
-    never add to it, which keeps the number honest without ever making it smaller.
-  </div>
-
-  <h2>5. The header controls</h2>
-  <table>
-    <tr><th>Control</th><th>Hold</th><th>What it does</th></tr>
-    <tr><td><span class="lbl">Chime: on</span> / <span class="lbl">Chime: off</span></td><td>1 second</td>
-      <td>Turns the gentle Web Audio chime on or off. Turning it back on plays one note as
-        confirmation. The sound never starts by itself when a page loads.</td></tr>
-    <tr><td><span class="lbl">Fullscreen</span></td><td>1 second</td><td>Fills the screen.</td></tr>
-    <tr><td><span class="lbl">Settings</span></td><td>3 seconds</td>
-      <td>Scrolls to <span class="lbl">What should we practice?</span> so grade and operations can
-        be changed without leaving the round.</td></tr>
-    <tr><td><span class="lbl">Home</span></td><td>1 second</td><td>To The Learning Toolshed.</td></tr>
-    <tr><td>&#127912; <span class="lbl">Palette</span></td><td>plain click</td>
-      <td>All 11 Toolshed palettes, plus <span class="lbl">Background patterns</span>
-        (On/Off) — the gentle motifs are home-page only.</td></tr>
-  </table>
-  <p class="meta">The palette is shared: a color picked here also shows on the Toolshed site and in
-    the Work Cycle Timer, because all three read the same setting.</p>
-
-  <h2>6. Where things are remembered</h2>
-  <table>
-    <tr><th>Saved as</th><th>Contents</th></tr>
-    <tr><td><span class="lbl">workCycleTimer.settings.v1</span></td>
-      <td>The color palette and the background-pattern switch — shared across every Toolshed tool.</td></tr>
-    <tr><td><span class="lbl">workCycleTimer.math.v1</span></td>
-      <td>Grade, operations, chime on/off, the last activity played, and the score total.</td></tr>
-  </table>
-  <p>Both live in the browser's local storage on that machine only. Nothing is sent anywhere, there
-    is no account, and a different browser or computer keeps its own copy. If local storage is
-    blocked, the activities still run — the picks and score just won't be remembered.</p>
-
-  <p>Stuck? See <a href="troubleshooting.html">troubleshooting</a>, or go back to the
-    <a href="quick-start.html">quick start</a>.</p>
-</main>
-
-<footer class="site-foot">
-  <p class="foot-phrase">Staff resources for <a href="../../index.html">The Learning Toolshed</a></p>
-  <p class="foot-meta"><a href="../../index.html">Home</a> &#183; App state: November 2026</p>
-</footer>
-
+<body class="ts-page">
+<main class="help"><p>This page moved to <a href="/help/math-playground.html">/help/math-playground.html</a>.</p></main>
 </body>
 </html>

@@ -19,8 +19,14 @@ const SITE_KEY = 'workCycleTimer.site.v1';
    changes with a major patch: a dismissal only hides the version it
    was recorded against, so a bumped ribbon re-shows for everyone. */
 const NEWS_VERSION = '2026-12-01';
-const IDEAS_ENDPOINT =
-  'https://script.google.com/macros/s/AkfycbzZG7bLh8EQTsnZN8pfkHiry_gQMT2PFggl7M4Ku1RAUjDgpHDGczpla_dsEXhmIA4jDw/exec';
+/* Ideas and page counts go only to the Toolshed's own server (/api) —
+   never to a third party. See COMPLIANCE.md. */
+const OWN_API = (function () {
+  const h = location.hostname;
+  return location.protocol === 'https:' && (h === 'thelearningtoolshed.com' || /\.thelearningtoolshed\.com$/.test(h)) ||
+    h === 'localhost' || h === '127.0.0.1';
+})();
+const IDEAS_ENDPOINT = OWN_API ? '/api/ideas' : '';
 
 /* Names for the "Pick up where you left off" card on the home page,
    keyed by the path relative to the site root — that key is also the
@@ -286,8 +292,7 @@ function initIdeas() {
   if (!IDEAS_ENDPOINT) {
     submit.disabled = true;
     if (fine) {
-      fine.textContent = 'Not connected yet — deploy the backend ' +
-        '(ideas-engine/SETUP.md) and paste its URL into IDEAS_ENDPOINT in site.js.';
+      fine.textContent = 'Sending ideas works on thelearningtoolshed.com. You can also email help@thelearningtoolshed.com.';
     }
     return;
   }
@@ -298,7 +303,9 @@ function initIdeas() {
     submit.textContent = 'Sending…';
     try {
       const res = await fetch(IDEAS_ENDPOINT, {
-        method: 'POST', body: new FormData(form)
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
       const data = await res.json();
       if (!data || !data.ok) throw new Error('endpoint said no');
@@ -306,7 +313,7 @@ function initIdeas() {
         'looks pleased with itself. It reads every one — thanks for feeding it!');
     } catch (err) {
       show('error', 'That idea didn\'t send', 'Something got in the way — ' +
-        'try once more, or use the fallback form below. No idea is lost.');
+        'try once more, or email it to help@thelearningtoolshed.com. No idea is lost.');
     } finally {
       submit.disabled = false;
       submit.textContent = 'Send idea →';
@@ -324,37 +331,24 @@ function initIdeas() {
 
 /* ---------- Anonymous usage ping ---------- */
 function trackPageView() {
-  if (!IDEAS_ENDPOINT) return;
-  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
-
+  /* One count per page view, sent to the Toolshed's own server: the page's
+     path (no query string, no referrer) and how long it was open. No cookie,
+     no identifier, no IP address stored. */
+  if (!OWN_API) return;
   const started = Date.now();
-  let lastSent = -1;
-
+  let sent = false;
   const send = () => {
-    const seconds = Math.min(3600, Math.max(0,
-      Math.round((Date.now() - started) / 1000)));
-    if (seconds === lastSent) return;
-    lastSent = seconds;
-    const body = 'action=track' +
-      '&path=' + encodeURIComponent(location.pathname) +
-      '&seconds=' + seconds +
-      '&referrer=' + encodeURIComponent(document.referrer || '');
+    if (sent) return;
+    sent = true;
+    const seconds = Math.min(3600, Math.max(0, Math.round((Date.now() - started) / 1000)));
+    const body = JSON.stringify({ path: location.pathname, seconds });
     try {
-      const blob = new Blob([body], { type: 'application/x-www-form-urlencoded' });
-      if (navigator.sendBeacon && navigator.sendBeacon(IDEAS_ENDPOINT, blob)) return;
-      fetch(IDEAS_ENDPOINT, {
-        method: 'POST', body: body,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        keepalive: true
-      }).catch(() => {});
+      if (navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }))) return;
+      fetch('/api/track', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin' }).catch(() => {});
     } catch (err) {}
   };
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') send();
-  });
-  window.addEventListener('beforeunload', send);
-  setTimeout(() => { if (document.visibilityState === 'visible') send(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); });
+  window.addEventListener('pagehide', send);
 }
 
 /* ---------- Jump-back card (home page) ---------- */
@@ -379,6 +373,22 @@ function renderJump() {
 function initHome() {
   if (!document.body.classList.contains('home')) return;
   renderJump();
+
+  /* Signed in? Offer the way to My Toolshed first. */
+  if (window.ToolshedShell) {
+    ToolshedShell.me().then((me) => {
+      if (!me || document.getElementById('welcomeBack')) return;
+      const first = me.user && me.user.name ? String(me.user.name).trim().split(/\s+/)[0] : '';
+      const a = document.createElement('a');
+      a.id = 'welcomeBack';
+      a.className = 'welcome-back';
+      a.href = '/home/';
+      a.innerHTML = '<span><strong></strong><small>Your classrooms, favorite tools and saved settings.</small></span><span class="go">Open My Toolshed →</span>';
+      a.querySelector('strong').textContent = 'Welcome back' + (first ? ', ' + first : '') + '!';
+      const main = document.querySelector('main');
+      if (main) main.insertBefore(a, main.firstChild);
+    });
+  }
 
   const dismiss = document.getElementById('newsDismiss');
   if (dismiss) {

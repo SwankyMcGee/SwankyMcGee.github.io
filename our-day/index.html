@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/toolshed-common/js/shell.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/shell.css">
 <title>Our Day — The Learning Toolshed</title>
+<meta name="description" content="Your school week in one calm page — what's now, what's next, gentle reminders before every switch, and a check-off for every block.">
+<meta property="og:title" content="Our Day — The Learning Toolshed">
+<meta property="og:description" content="Your school week in one calm page — what's now, what's next, gentle reminders before every switch, and a check-off for every block.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Learning Toolshed">
+<meta property="og:url" content="https://thelearningtoolshed.com/our-day/">
+<link rel="canonical" href="https://thelearningtoolshed.com/our-day/">
 <link rel="icon" href="data:,">
 <script>
 /* Apply the shared palette before first paint (no flash). */
@@ -14,9 +24,9 @@
   } catch (e) { document.documentElement.dataset.theme = 'calm'; }
 })();
 </script>
-<link rel="stylesheet" href="https://swankymcgee.github.io/toolshed-common/css/toolshed-common.css">
-<link rel="stylesheet" href="ourday.css">
-<script src="https://swankymcgee.github.io/toolshed-common/js/toolshed-common.js"></script>
+<link rel="stylesheet" href="/toolshed-common/css/toolshed-common.css">
+<link rel="stylesheet" href="ourday.css?v=20261204b">
+<script src="/toolshed-common/js/toolshed-common.js"></script>
 </head>
 <body data-page="today">
 
@@ -94,6 +104,6 @@
 <footer class="site-foot"></footer>
 
 <script src="ourday-notify.js"></script>
-<script src="ourday.js"></script>
+<script src="ourday.js?v=20261204b"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-02",
   "minSupportedVersionCode": 0,
 
   "features": {
@@ -59,6 +59,15 @@
       "repoPath": "/our-day/",
       "group": "classroom",
       "blurb": "Your school week in one calm page — build it once in Setup, then follow it on the Today board: what's now, what's next, gentle reminders before every switch, and a check-off for every block."
+    },
+    {
+      "id": "behavior-log",
+      "name": "Behavior Log",
+      "icon": "timer",
+      "path": "/behavior-log/",
+      "repoPath": "/behavior-log/",
+      "group": "classroom",
+      "blurb": "Interval behavior tracking for staff, made for a phone — a gentle nudge when each interval ends, one tap per behavior, Mark absent, and the tracker as Excel or filled straight into your Google Sheets. Optional Google sign-in shares a classroom with your team."
     }
   ],
 
@@ -85,6 +94,12 @@
     { "path": "/our-day/", "title": "Our Day", "tool": "our-day", "kind": "tool" },
     { "path": "/our-day/index.html", "title": "Our Day", "tool": "our-day", "kind": "tool" },
     { "path": "/our-day/setup.html", "title": "Our Day Setup", "tool": "our-day", "kind": "tool" },
+
+    { "path": "/behavior-log/", "title": "Behavior Log", "tool": "behavior-log", "kind": "tool" },
+    { "path": "/behavior-log/index.html", "title": "Behavior Log", "tool": "behavior-log", "kind": "tool" },
+    { "path": "/behavior-log/setup.html", "title": "Behavior Log Setup", "tool": "behavior-log", "kind": "tool" },
+    { "path": "/privacy.html", "title": "Privacy policy", "tool": "", "kind": "hub" },
+    { "path": "/terms.html", "title": "Terms of use", "tool": "", "kind": "hub" },
 
     { "path": "/word-workshop/", "title": "Word Workshop", "tool": "word-workshop", "kind": "tool" },
     { "path": "/word-workshop/index.html", "title": "Word Workshop", "tool": "word-workshop", "kind": "tool" },
