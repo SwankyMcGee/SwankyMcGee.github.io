@@ -205,6 +205,4 @@ html.ts-shell { scroll-padding-top: 84px; }
 html.ts-free [data-free-only] { display: revert !important; }
 html.ts-free [data-account-only] { display: none !important; }
 .front-free-note { margin: 1rem 0 0; font-size: 1.02rem; max-width: 34em; }
-.ts-free-policy { background: var(--ts-soft, #e1eef7); border-radius: 14px; padding: .9rem 1.1rem; margin: 0 0 1.5rem; }
-.ts-free-policy p { margin: 0; }
 .ts-free-login { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; text-align: center; }
